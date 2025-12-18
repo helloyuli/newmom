@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.hanger.dao.StationDao">
+
+    <select id="queryOntrckVolm" resultType="java.lang.Integer">
+        select count(*)
+        from hanger_carrier
+        where current_station_id = #{stationId}
+          and (next_station_id is null or next_station_id = '')
+          and update_time >= #{updateTime}
+    </select>
+
+    <select id="queryOntransitVolm" resultType="java.lang.Integer">
+        select count(*)
+        from hanger_carrier
+        where next_station_id = #{stationId}
+          and update_time >= #{updateTime}
+    </select>
+
+
+    <select id="queryOntrckVolmNottime" resultType="java.lang.Integer">
+       select count(*) from hanger_carrier where current_station_id=#{stationId}
+       and (next_station_id is null or next_station_id='')
+    </select>
+    <select id="queryOntransitVolmNottime" resultType="java.lang.Integer">
+      select count(*) from hanger_carrier where  next_station_id=#{stationId}
+    </select>
+
+
+    <update id="stationUpHandfullstatus">
+        update hanger_station
+        set station_hard_full_status=#{fullStatus}
+        where station_code = #{stationCode}
+    </update>
+
+    <update id="updateCarrierCountIn">
+        update hanger_station set on_transit_volume = on_transit_volume - 1,
+               on_track_volume = on_track_volume + 1, update_time = now()
+        where id = #{id} and on_transit_volume > 0
+    </update>
+
+
+</mapper>

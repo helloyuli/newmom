@@ -1,0 +1,16 @@
+spring:
+  cloud:
+    nacos:
+      username: mes
+      password: E)d-ms$%=///.78
+      server-addr: http://${NACOS_HOST:nacos-headless.public}:${NACOS_PORT:8848}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:mes}
+      config:
+        namespace: ${NACOS_NAMESPACE:mes}
+  config:
+    import:
+      - optional:nacos:application-common.yaml
+      - optional:nacos:mes-es.yaml
+      - optional:nacos:${spring.application.name}-internal.yaml
+

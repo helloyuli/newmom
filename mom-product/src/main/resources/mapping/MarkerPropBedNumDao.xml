@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.MarkerPropBedNumDao">
+
+    <select id="selectBedNum" resultType="com.cnatii.mom.common.product.dto.view.MarkerPropBedNumViewDto">
+        select a.id,
+               a.prop_id,
+               a.prop_bed_id,
+               a.bed_code,
+               a.measures,
+               a.size_maker,
+               a.quality
+        from product_marker_prop_bed_num a
+                 inner join product_marker_prop_bed b on a.prop_bed_id = b.id and b.del_flag = 0 and a.del_flag = 0
+                 inner join product_marker_prop c on c.id = a.prop_id and c.del_flag = 0
+        where
+            1 = 1
+        <if test="productInstructCropId != null and productInstructCropId != ''">
+            and c.product_instruct_crop_id = #{productInstructCropId}
+        </if>
+        <if test="batchId != null and batchId != ''">
+            and c.batch_id = #{batchId}
+        </if>
+        <if test="oldArticleNo != null and oldArticleNo != ''">
+            and c.old_article_no = #{oldArticleNo}
+        </if>
+        <if test="partCode != null and partCode != ''">
+            and c.part_code = #{partCode}
+        </if>
+        <if test="selectPartCode != null and selectPartCode != ''">
+            and c.select_part_code like CONCAT('%', #{selectPartCode}, '%')
+        </if>
+        order by c.id, b.bed_code;
+    </select>
+
+    <select id="selectAlreadyMeasureAmount"
+            resultType="com.cnatii.mom.common.product.dto.view.MarkerPropBedNumAlreadyViewDto">
+        select aa.batch_id, aa.prop_id, aa.article_no, aa.part_code, aa.measures, sum(aa.amount) as 'measure_amount'
+        from (select c.batch_id,
+                     a.prop_id,
+                     a.article_no,
+                     c.part_code,
+                     a.measures,
+                     a.size_maker,
+                     b.storey,
+                     (a.size_maker * b.storey) as amount
+              from product_marker_prop_bed_num a
+                       inner join product_marker_prop_bed b
+                                  on a.prop_bed_id = b.id and a.del_flag = 0 and b.del_flag = 0
+                       inner join product_marker_prop c on c.id = a.prop_id and c.del_flag = 0
+              where c.style_id = #{styleId}) aa
+        group by aa.batch_id, aa.prop_id, aa.article_no, aa.part_code, aa.measures;
+    </select>
+
+    <select id="selectAlreadyMeasureAmountByInstructCropId"
+            resultType="com.cnatii.mom.common.product.dto.view.MarkerPropBedNumAlreadyViewDto">
+        select aa.product_instruct_crop_id, aa.prop_id, aa.article_no, aa.part_code, aa.measures, sum(aa.amount) as 'measure_amount'
+        from (select c.product_instruct_crop_id,
+                     a.prop_id,
+                     b.article_no,
+                     c.part_code,
+                     a.measures,
+                     a.size_maker,
+                     b.storey,
+                     (a.size_maker * b.storey) as amount
+              from product_marker_prop_bed_num a
+                       inner join product_marker_prop_bed b
+                                  on a.prop_bed_id = b.id and a.del_flag = 0 and b.del_flag = 0
+                       inner join product_marker_prop c on c.id = a.prop_id and c.del_flag = 0
+              where c.product_instruct_crop_id = #{productInstructCropId}) aa
+        group by aa.product_instruct_crop_id, aa.prop_id, aa.article_no, aa.part_code, aa.measures;
+    </select>
+</mapper>

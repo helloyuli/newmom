@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.crop.dao.CropInstructFormDao">
+
+    <!--查询绑定拉布机信息 -->
+    <select id="queryListSpreader" parameterType="com.cnatii.mom.crop.entity.CropInstructForm"
+            resultType="com.cnatii.mom.crop.entity.CropInstructForm">
+        SELECT * FROM crop_instruct_form
+        <where>
+            spreader_id != ""
+            <if test='modelCode != null and modelCode.trim() neq ""'>
+                AND model_code = #{modelCode}
+            </if>
+            <if test='cropTimes !=null and cropTimes neq ""'>
+                AND crop_times = #{cropTimes}
+            </if>
+            <if test='partCode !=null and partCode.trim() neq ""'>
+                AND part_code = #{partCode}
+            </if>
+            <if test='spreaderId !=null and spreaderId.trim() neq ""'>
+                AND spreader_id = #{spreaderId}
+            </if>
+            <if test='spreaderStatus !=null and spreaderStatus neq ""'>
+                AND spreader_status = #{spreaderStatus}
+            </if>
+            <if test='cropStatus != null and cropStatus neq ""'>
+                AND crop_status = #{cropStatus}
+            </if>
+            <if test='workshopId != null and workshopId neq ""'>
+                AND workshop_id = #{workshopId}
+            </if>
+        </where>
+
+    </select>
+
+    <select id="queryBedNumGroup" resultType="com.cnatii.mom.common.crop.dto.view.InstructFormRelationViewDto"
+            parameterType="com.cnatii.mom.common.crop.dto.query.InstructFormRelationQueryDto">
+        select b.model_id,
+        b.model_code,
+        b.spreader_name,
+        b.flowing_id,
+        a.color,
+        a.article_no,
+        a.instruct_form_id,
+        a.crop_plan_times_id,
+        a.bed_num,
+        a.crop_code,
+        a.crop_times,
+        a.part_code,
+        a.spreader_storey
+        from crop_instruct_spreader_detail a
+        inner join crop_instruct_form b on a.instruct_form_id = b.id and a.del_flag = 0 and b.del_flag = 0
+        left join crop_instruct_form_relation c on b.id = c.instruct_form_id and a.bed_num = c.bed_num
+        where a.crop_flag = 1
+        and c.id is null
+        <if test="modelCode != null and modelCode != ''">
+            and b.model_code = #{modelCode}
+        </if>
+        <if test="articleNo != null and articleNo != ''">
+            and b.article_no = #{articleNo}
+        </if>
+        <if test="cropTimes != null">
+            and b.crop_times = #{cropTimes}
+        </if>
+        <if test="flowingId != null">
+            and b.flowing_id = #{flowingId}
+        </if>
+        <if test="spreaderCodeList != null and spreaderCodeList.size() > 0">
+            AND b.spreader_id IN
+            <foreach collection="spreaderCodeList"  open="(" separator="," close=")">
+                #{spreaderCodeList}
+            </foreach>
+        </if>
+        group by b.model_id, b.model_code, a.color, a.article_no, a.instruct_form_id,a.crop_plan_times_id, a.bed_num,
+        a.crop_code, a.crop_times, a.part_code,a.spreader_storey
+    </select>
+    <select id="queryBedNumGroupNew"
+            resultType="com.cnatii.mom.common.crop.dto.view.InstructFormRelationViewDto" parameterType="com.cnatii.mom.common.crop.dto.query.InstructFormRelationQueryDto">
+        select b.model_id,
+        b.model_code,
+        c.spreader_name,
+        c.spreader_id as spreader_code,
+        b.flowing_id,
+        c.separation_paper,
+        a.color,
+        a.article_no,
+        a.instruct_form_id,
+        a.crop_plan_times_id,
+        a.bed_num,
+        a.crop_code,
+        a.crop_times,
+        a.part_code,
+        a.spreader_storey,
+        a.create_time,
+        b.item_colour
+        from crop_instruct_spreader_detail a
+        inner join crop_instruct_form b on a.instruct_form_id = b.id and a.del_flag = 0 and b.del_flag = 0
+        inner join crop_instruct_form_allocation c on a.crop_instruct_form_allocation_id = c.id and c.del_flag = 0
+        where a.report_status = 0
+--         and a.crop_flag = 1
+        <if test="modelCode != null and modelCode != ''">
+            and c.model_code = #{modelCode}
+        </if>
+        <if test="articleNo != null and articleNo != ''">
+            and b.article_no = #{articleNo}
+        </if>
+        <if test="cropTimes != null">
+            and a.crop_times = #{cropTimes}
+        </if>
+        <if test="flowingId != null">
+            and c.flowing_id = #{flowingId}
+        </if>
+        <if test="spreaderCodeList != null and spreaderCodeList.size() > 0">
+            AND c.spreader_id IN
+            <foreach collection="spreaderCodeList" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="spreaderStatusList != null and spreaderStatusList.size() > 0">
+            AND c.spreader_status IN
+            <foreach collection="spreaderStatusList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="instructFormAllocationIdList != null and instructFormAllocationIdList.size() > 0">
+            AND c.id IN
+            <foreach collection="instructFormAllocationIdList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+
+        order by a.create_time desc,a.id desc
+    </select>
+
+</mapper>

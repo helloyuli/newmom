@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.crop.dao.InstructFormAllocationDao">
+
+    <select id="querySelectPage" resultType="com.cnatii.mom.crop.entity.InstructFormAllocation">
+        SELECT
+            a.*
+        FROM
+            crop_instruct_form_allocation a
+                LEFT JOIN crop_instruct_form b ON a.instruct_form_id = b.id
+            ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.third.dao.zzmes.DevBomSampleDetailDao">
+
+
+    <select id="getBomSampleDetailByBomId"
+            resultType="com.cnatii.mom.common.third.dto.zzmes.ThirdZZMesDevBomSampleDetailDto">
+        SELECT a.id,
+        a.bom_id AS bomId,
+        a.size AS size,
+        a.article_no AS article_no,
+        a.size_group_id AS sizeGroupId,
+        a.size_group AS sizeGroup,
+        a.size AS size,
+        a.quantity AS quantity,
+        c.standard_size AS standard_size,
+        c.special_size AS sizeSpec,
+        c.sort_no AS sizeSort
+        FROM dev_bom_samlple_detail a
+        JOIN basic_size c ON c.group_id = a.size_group_id and c.disabled = 0 and c.standard_size = a.size
+        WHERE a.disabled = 0
+        AND a.bom_id in
+        <foreach item="item" index="index" collection="bomIdList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

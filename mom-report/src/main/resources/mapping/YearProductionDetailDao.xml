@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.report.dao.YearProductionDetailDao">
+
+    <select id="allCompleteOrderCount" resultType="java.lang.Integer">
+        SELECT
+            SUM( d.data ) as data
+        FROM
+            `mom_report`.`report_year_production` p
+                LEFT JOIN `mom_report`.`report_year_production_detail` d ON p.id = d.report_year_production_id
+        WHERE
+            p.report_type = 8;
+    </select>
+</mapper>

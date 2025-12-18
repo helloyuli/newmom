@@ -1,0 +1,130 @@
+package ${package.Service};
+
+
+import com.cnatii.mom.$!{package.ModuleName}.service.${entity}Service;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment} 服务实现类
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+    ##@Slf4j
+    ##@RestController
+        @Service
+        public class ${entity}ServiceImpl implements ${entity}Service {
+    ##
+    ##    private final ${entity}Biz biz;
+    ##
+    ##    @Autowired(required = false)
+    ##    public ${entity}ServiceImpl(${entity}Biz biz) {
+    ##        this.biz = biz;
+    ##    }
+    ##
+    ##    /**
+    ##     * 新增$!{table.comment}信息
+    ##     *
+    ##     * @param add${entity}Dto 新增$!{table.comment}信息
+    ##     * @return 新增$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean add(${entity}AddDto add${entity}Dto) {
+    ##        log.info("${entity}ServiceImpl#add,新增$!{table.comment}信息，请求参数信息add${entity}Dto:{}", JsonUtils.toJsonString(add${entity}Dto));
+    ##
+    ##        return biz.add(add${entity}Dto);
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 更新$!{table.comment}信息
+    ##     *
+    ##     * @param modify${entity}Dto 更新$!{table.comment}信息
+    ##     * @return 更新$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean update(${entity}ModifyDto modify${entity}Dto) {
+    ##        log.info("${entity}ServiceImpl#update,更新$!{table.comment}信息，请求参数信息modify${entity}Dto:{}", JsonUtils.toJsonString(modify${entity}Dto));
+    ##
+    ##        return biz.update(modify${entity}Dto);
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 删除$!{table.comment}信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 删除$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean delete(Long id){
+    ##        log.info("${entity}ServiceImpl#delete,删除$!{table.comment}信息，请求参数信息id:{}", id);
+    ##
+    ##        return biz.delete(id);
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 根据$!{table.comment}ID查询审核单信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 根据$!{table.comment}ID查询$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public ${entity}ViewDto queryById(Long id) {
+    ##        log.info("${entity}ServiceImpl#queryById,查询$!{table.comment}信息，请求参数信息id:{}", id);
+    ##
+    ##        ${entity} info = biz.queryById(id);
+    ##        return ${entity}Mapper.INSTANCE.entity2ViewDto(info);
+    ##    }
+    ##
+    ##    /**
+    ##     * 根据条件查询$!{table.comment} 信息
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment} 信息
+    ##     */
+    ##    @Override
+    ##    public ${entity}ViewDto queryByModel(${entity}QueryDto query${entity}Dto){
+    ##        log.info("${entity}ServiceImpl#queryByModel,查询$!{table.comment}信息，请求参数信息query${entity}Dto:{}", JsonUtils.toJsonString(query${entity}Dto));
+    ##
+    ##        ${entity} info = biz.queryByModel(query${entity}Dto);
+    ##        return ${entity}Mapper.INSTANCE.entity2ViewDto(info);
+    ##    }
+    ##
+    ##    /**
+    ##     * 查询$!{table.comment}列表（不分页）
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @Override
+    ##    public List<${entity}ViewDto> queryList(${entity}QueryDto query${entity}Dto) {
+    ##        log.info("${entity}ServiceImpl#queryList,查询$!{table.comment}列表，请求参数信息query${entity}Dto:{}", JsonUtils.toJsonString(query${entity}Dto));
+    ##
+    ##        List<${entity}> infoList = biz.queryList(query${entity}Dto);
+    ##
+    ##        if (CollUtil.isEmpty(infoList)) {
+    ##            return null;
+    ##        }
+    ##        return ${entity}Mapper.INSTANCE.entityList2ViewDtoList(infoList);
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 分页查询$!{table.comment}列表
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @Override
+    ##    public PageInfo<${entity}ViewDto> queryPage(${entity}QueryDto query${entity}Dto) {
+    ##        log.info("${entity}ServiceImpl#queryPage,查询$!{table.comment}列表，请求参数信息query${entity}Dto:{}", JsonUtils.toJsonString(query${entity}Dto));
+    ##
+    ##        return biz.query${entity}Page(query${entity}Dto);
+    ##    }
+}

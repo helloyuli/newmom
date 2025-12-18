@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.hanger.dao.OverhaulDao">
+
+
+    <select id="queryOverhaul" resultType="com.cnatii.mom.common.hanger.dto.view.OverhaulViewDto"
+            parameterType="com.cnatii.mom.common.hanger.dto.query.OverhaulQueryDto">
+        select
+        o.id,o.tenant_id,o.single_flow_id,o.single_flow_code,o.carrier_code,o.overhaul_type,o.line_type,o.overhaul_status,
+        o.line_id,o.station_id,o.station_code,o.station_name,o.finish_status,o.flaw_num,o.process_num,o.overhaul_num,o.creator,
+        o.create_name,o.create_time,o.updater,o.update_name,o.update_time,o.del_flag,s.model_code,s.article_no,s.measures,s.carrier_code,s.color
+        from hanger_overhaul o
+        left join hanger_single_flow s on s.id=o.single_flow_id
+        <where>
+            o.del_flag = 0
+            <if test="articleNo != null and articleNo != ''">
+                and s.article_no like CONCAT('%', #{articleNo}, '%')
+            </if>
+            <if test="measures != null and measures != ''">
+                and s.measures like CONCAT('%', #{measures}, '%')
+            </if>
+            <if test="carrierCode != null and carrierCode != ''">
+                and o.carrier_code like CONCAT('%', #{carrierCode}, '%')
+            </if>
+            <if test="overhaulType != null and overhaulType != ''">
+                and o.overhaul_type = #{overhaulType}
+            </if>
+            <if test="finishStatus != null and finishStatus != ''">
+                and o.finish_status = #{finishStatus}
+            </if>
+            <if test="finishStatus == 0">
+                and o.finish_status = #{finishStatus}
+            </if>
+            <if test="lineId != null and lineId != ''">
+                and o.line_id = #{lineId}
+            </if>
+            <if test="stationId != null and stationId != ''">
+                and o.station_id = #{stationId}
+            </if>
+        </where>
+        order by o.create_time desc
+        <if test="index != null and index != '' and size != null and size != ''">
+            limit #{index},#{size}
+        </if>
+
+    </select>
+    <select id="queryRepairNumByDay" resultType="com.cnatii.mom.common.hanger.dto.view.OverhaulViewDto">
+        select DATE(create_time) as day_date , count(distinct single_flow_id) as single_count
+        from hanger_overhaul
+        ${ew.getCustomSqlSegment}
+        group by DATE(create_time)
+    </select>
+    <select id="querySingleFlowCount" resultType="com.cnatii.mom.common.hanger.dto.view.OverhaulViewDto">
+        select count(distinct single_flow_id) as single_count
+        from hanger_overhaul
+            ${ew.getCustomSqlSegment}
+    </select>
+    <select id="querySingleFlowByLineId" resultType="com.cnatii.mom.common.hanger.dto.view.OverhaulViewDto">
+        select line_id , count(distinct single_flow_id) as single_count
+        from hanger_overhaul
+            ${ew.getCustomSqlSegment}
+        group by line_id
+    </select>
+
+
+</mapper>

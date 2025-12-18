@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.report.dao.MatingStatisticDetailDao">
+
+    <select id="querySumByNextId" resultType="java.lang.Integer">
+        SELECT sum(number)
+        FROM (select min(number) as number
+              from report_mating_statistic_detail t
+              where del_flag = 0
+                and t.model_id = #{query.modelId}
+                and t.workshop_id = #{query.workshopId}
+                and t.instruct_form_code = #{query.instructFormCode}
+                and t.model_part_id = #{query.modelPartId}
+              GROUP BY next_id) as a
+    </select>
+    <select id="queryMinNum" resultType="java.lang.Integer">
+        select min(number) as number
+        from report_mating_statistic_detail t
+        where del_flag = 0
+          and t.model_id = #{modelId}
+          and t.workshop_code = #{workshopCode}
+          and t.instruct_form_code = #{instructFormCode}
+          and t.next_id = #{nextId}
+    </select>
+</mapper>

@@ -1,0 +1,153 @@
+package com.cnatii.mom.report.entity;
+
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.cnatii.mom.common.tenant.core.TenantEntity;
+import lombok.*;
+import lombok.experimental.Accessors;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.math.BigDecimal;
+
+/**
+ * <p>
+ * 货号工价统计表
+ * </p>
+ *
+ * @author WangY
+ * @since 2024-10-14
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@EqualsAndHashCode(callSuper = false)
+@Accessors(chain = true)
+@Builder
+public class ModelPriceStatistics extends TenantEntity implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 主键
+     */
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
+    private String id;
+
+
+    /**
+     * 月份
+     */
+    private String month;
+
+
+    /**
+     * 款号
+     */
+    private String modelCode;
+
+
+    /**
+     * 货号
+     */
+    private String articleNo;
+
+
+    /**
+     * 颜色
+     */
+    private String colorDetail;
+
+
+    /**
+     * 订单总数量
+     */
+    private Long sumOrderNum;
+
+
+    /**
+     * 入库数量
+     */
+    private Integer quantityReceived;
+
+
+    /**
+     * 裁床单价
+     */
+    private BigDecimal cuttingBedUnitPrice;
+
+
+    /**
+     * 补片单价
+     */
+    private BigDecimal patchworkUnitPrice;
+
+
+    /**
+     * 验片单价
+     */
+    private BigDecimal unitPriceOfInspectedPieces;
+
+
+    /**
+     * 车缝单价
+     */
+    private BigDecimal sewingUnitPrice;
+
+
+    /**
+     * 充绒单价
+     */
+    private BigDecimal downFillingUnitPrice;
+
+
+    /**
+     * 模板机单价
+     */
+    private BigDecimal templateMachineUnitPrice;
+
+
+    /**
+     * 配套线外组单价
+     */
+    private BigDecimal accessoryLineExternalTeamUnitPrice;
+
+
+    /**
+     * 大烫单价
+     */
+    private BigDecimal largeIroningUnitPrice;
+
+
+    /**
+     * 包装单价
+     */
+    private BigDecimal packagingUnitPrice;
+
+
+    /**
+     * 烫画单价
+     */
+    private BigDecimal heatTransferUnitPrice;
+
+
+    /**
+     * 贴膜冲孔激光切工价
+     */
+    private BigDecimal laminationLaborPrice;
+
+
+    /**
+     * 无缝/热压工价
+     */
+    private BigDecimal heatPressLaborPrice;
+
+
+    /**
+     * 车捆条单价
+     */
+    private BigDecimal seamingBindingUnitPrice;
+
+
+}

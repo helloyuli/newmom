@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.InstructFormCropInfoDao">
+
+    <select id="queryByInstructFormId" parameterType="java.lang.String" resultType="com.cnatii.mom.product.entity.InstructFormCropInfo">
+        select * from product_instruct_form_crop_info where batch_id=(select batch_id from `product_instruct_form_crop_info` where instruct_form_id= #{instructFormId} order by create_time desc limit 1)
+    </select>
+
+
+    <update id="updateInstructFormCropInfoById" parameterType="java.lang.String">
+        UPDATE product_instruct_form_crop_info SET del_flag =1 WHERE instruct_form_id = #{instructFormId}
+    </update>
+
+
+</mapper>

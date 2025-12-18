@@ -1,0 +1,227 @@
+package ${package.ServiceImpl};
+
+import cn.hutool.core.util.StrUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.cnatii.mom.common.mybatis.QueryWrapperUtil;
+import com.cnatii.mom.common.entity.dto.CommonSortDto;
+import com.cnatii.mom.common.entity.util.SortUtil;
+import com.cnatii.mom.common.mybatis.VOUtil;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.add.$!{entity}AddDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.modify.$!{entity}ModifyDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.query.$!{entity}QueryDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.view.$!{entity}ViewDto;
+import com.cnatii.mom.$!{package.ModuleName}.biz.$!{entity}Biz;
+import com.cnatii.mom.$!{package.ModuleName}.dao.$!{entity}Dao;
+import com.cnatii.mom.$!{package.ModuleName}.entity.$!{entity};
+import com.cnatii.mom.$!{package.ModuleName}.mapper.$!{entity}Mapper;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import cn.hutool.core.collection.CollUtil;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment} 服务实现类
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Service
+#if(${kotlin})
+open class ${table.serviceImplName} : ${superServiceImplClass}<${table.mapperName}, ${entity}>(), ${table.serviceName} {
+
+        }
+#else
+        public class ${table.serviceImplName} extends ${superServiceImplClass}<${table.mapperName}, ${entity}>implements ${table.serviceName} {
+
+        private final ${entity}Dao dao;
+
+        @Autowired(required=false)
+        public ${entity}BizImpl(${entity}Dao dao){
+        this.dao=dao;
+        }
+
+
+        /**
+         * 新增$!{table.comment}信息
+         *
+         * @param add${entity}Dto 新增$!{table.comment}信息
+         * @return 新增$!{table.comment}信息
+         */
+        @Override
+        public Boolean add(${entity}AddDto add${entity}Dto){
+    ${entity} info= ${entity}Mapper.INSTANCE.addDto2Entity(add${entity}Dto);
+        if(add${entity}Dto.getIsAutoFillSpecial()!=null&&add${entity}Dto.getIsAutoFillSpecial()){
+        VOUtil.fillCreateSpecial(info);
+        }
+        else{
+        VOUtil.fillCreate(info);
+        }
+        //初始化默认值，避免有些字段为null
+    #foreach($field in ${table.fields})
+        #if(${field.propertyType} == "String" && ${field.capitalName} != "Creator" && ${field.capitalName} != "Updater"
+        && ${field.capitalName} != "CreateName" && ${field.capitalName} != "UpdateName" && ${field.capitalName} !=
+            "TenantId")
+                info.set${field.capitalName}(StringUtils.defaultString(info.get${field.capitalName}()));
+        #end
+    #end
+
+        return dao.insert(info)>0;
+        }
+
+
+        /**
+         * 批量新增$!{table.comment}信息
+         *
+         * @param add${entity}DtoList 批量新增$!{table.comment}信息
+         * @return 批量新增$!{table.comment}信息
+         */
+        @Override
+        @Transactional(rollbackFor=Exception.class)
+        public Boolean batchAdd(List<${entity}AddDto>add${entity}DtoList){
+        List<${entity}>infoList= ${entity}Mapper.INSTANCE.addDtoList2Entity(add${entity}DtoList);
+    ##        LocalDateTime now=LocalDateTime.now();
+        if(add${entity}DtoList.get(0).getIsAutoFillSpecial()!=null&&add${entity}DtoList.get(0).getIsAutoFillSpecial()){
+        VOUtil.fillCreateListSpecial(infoList);
+        }
+        else{
+        VOUtil.fillCreateList(infoList);
+        }
+        for(${entity} info:infoList){
+        //初始化默认值，避免有些字段为null
+    #foreach($field in ${table.fields})
+        #if(${field.propertyType} == "String" && ${field.capitalName} != "Creator" && ${field.capitalName} != "Updater"
+        && ${field.capitalName} != "CreateName" && ${field.capitalName} != "UpdateName" && ${field.capitalName} !=
+            "TenantId")
+                info.set${field.capitalName}(StringUtils.defaultString(info.get${field.capitalName}()));
+        #end
+    #end
+
+        }
+        return this.saveBatch(infoList);
+        }
+
+
+        /**
+         * 更新$!{table.comment}信息
+         *
+         * @param modify${entity}Dto 更新$!{table.comment}信息
+         * @return 更新$!{table.comment}信息
+         */
+        @Override
+        public Boolean update(${entity}ModifyDto modify${entity}Dto){
+    ${entity} info= ${entity}Mapper.INSTANCE.modifyDto2Entity(modify${entity}Dto);
+    ##        LocalDateTime now=LocalDateTime.now();
+    ##        info.setUpdateTime(now);
+        if(modify${entity}Dto.getIsAutoFillSpecial()!=null&&modify${entity}Dto.getIsAutoFillSpecial()){
+        VOUtil.fillUpdateSpecial(info);
+        }
+        else{
+        VOUtil.fillUpdate(info);
+        }
+
+        UpdateWrapper<${entity}>updateWrapper=new UpdateWrapper<>();
+        updateWrapper.lambda().eq(${entity}::getId,info.getId());
+        return dao.update(info,updateWrapper)>0;
+        }
+
+
+        /**
+         * 删除$!{table.comment}信息
+         *
+         * @param id $!{table.comment}Id
+         * @return 删除$!{table.comment}信息
+         */
+        @Override
+        public Boolean delete(String id){
+        QueryWrapper<${entity}>queryWrapper=new QueryWrapper<>();
+        queryWrapper.lambda().eq(${entity}::getId,id);
+        return dao.delete(queryWrapper)>0;
+        }
+
+        /**
+         * 根据条件查询$!{table.comment} 信息
+         *
+         * @param query${entity}Dto 查询$!{table.comment}dto
+         * @return $!{table.comment} 信息
+         */
+        @Override
+        public ${entity} queryByModel(${entity}QueryDto query${entity}Dto){
+        QueryWrapper<${entity}>queryWrapper=buildQueryWrapper(query${entity}Dto);
+        queryWrapper.last("limit 1");
+        return dao.selectOne(queryWrapper);
+        }
+
+        /**
+         * 根据$!{table.comment}ID查询$!{table.comment}信息
+         *
+         * @param id $!{table.comment}ID
+         * @return 根据$!{table.comment}ID查询$!{table.comment}信息
+         */
+        @Override
+        public ${entity} queryById(String id){
+        QueryWrapper<${entity}>queryWrapper=new QueryWrapper<>();
+        queryWrapper.lambda().eq(${entity}::getId,id);
+        return dao.selectOne(queryWrapper);
+        }
+
+
+        /**
+         * 查询$!{table.comment}列表（不分页）
+         *
+         * @param query${entity}Dto 查询$!{table.comment}dto
+         * @return $!{table.comment}列表
+         */
+        @Override
+        public List<${entity}>queryList(${entity}QueryDto query${entity}Dto){
+
+        // 1、查询$!{table.comment}列表信息
+        return dao.selectList(buildQueryWrapper(query${entity}Dto));
+        }
+
+
+        /**
+         * 分页查询$!{table.comment}列表
+         *
+         * @param query${entity}Dto 查询$!{table.comment}dto
+         * @return $!{table.comment}列表
+         */
+        @Override
+        public PageInfo<${entity}ViewDto>query${entity}Page(${entity}QueryDto query${entity}Dto){
+        if(query${entity}Dto.getIndex()!=null&&query${entity}Dto.getSize()!=null){
+        PageHelper.startPage(query${entity}Dto.getIndex(),query${entity}Dto.getSize());
+        }else{
+        PageHelper.startPage(1,20);
+        }
+
+        // 1、查询$!{table.comment}列表信息
+        List<${entity}>infoList=dao.selectList(buildQueryWrapper(query${entity}Dto));
+        if(CollUtil.isEmpty(infoList)){
+        return null;
+        }
+
+        PageInfo<${entity}>srcPageInfo=new PageInfo<>(infoList);
+
+        return ${entity}Mapper.INSTANCE.entityPage2ViewPage(srcPageInfo);
+        }
+
+
+        /**
+         * 组装查询$!{table.comment}条件信息
+         *
+         * @param query${entity}Dto 查询$!{table.comment}dto
+         * @return 查询$!{table.comment}条件
+         */
+        private QueryWrapper<${entity}>buildQueryWrapper(${entity}QueryDto query${entity}Dto){
+        return QueryWrapperUtil.buildQueryWrapper(query${entity}Dto);
+        }
+#end

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.MasterPlanQuarterItemDao">
+
+
+    <select id="queryQuarterItemPage" resultType="com.cnatii.mom.product.entity.MasterPlanQuarterItem"
+            parameterType="com.cnatii.mom.product.dto.query.MasterPlanQuarterItemQueryDto">
+        SELECT
+        i.*
+        FROM product_master_plan_quarter_item i
+        LEFT JOIN product_master_plan_quarter m ON m.id = i.master_plan_quarter_id
+        <where>
+            i.del_flag = 0
+            and m.del_flag = 0
+
+            <if test="teamId != null and teamId != ''">
+                AND i.team_id = #{teamId}
+            </if>
+            <if test="quarterDictionaryDetailCode != null and quarterDictionaryDetailCode != ''">
+                AND i.quarter_dictionary_detail_code = #{quarterDictionaryDetailCode}
+            </if>
+            <if test="brandId != null and brandId != ''">
+                AND i.brand_id = #{brandId}
+            </if>
+            <if test="likeModelCode != null and likeModelCode != ''">
+                AND i.model_code like concat('%',#{likeModelCode},'%')
+            </if>
+            <if test="styleClassifyId != null and styleClassifyId != ''">
+                AND i.style_classify_id = #{styleClassifyId}
+            </if>
+            <if test="planStatus != null">
+                AND m.plan_status = #{planStatus}
+            </if>
+        </where>
+        order by i.create_time desc
+    </select>
+
+    <select id="queryLatestPlanOfflineDateByTeamIds" resultType="com.cnatii.mom.product.entity.MasterPlanQuarterItem">
+        SELECT team_id, MAX(plan_offline_date) as plan_offline_date
+        FROM product_master_plan_quarter_item
+        WHERE team_id IN
+        <foreach item="teamId" collection="teamIds" open="(" separator="," close=")">
+            #{teamId}
+        </foreach>
+        GROUP BY team_id
+    </select>
+
+</mapper>

@@ -1,0 +1,175 @@
+package ${package.Entity};
+
+#foreach($pkg in ${table.importPackages})
+    ##import ${pkg};
+    #if(${pkg} == "com.baomidou.mybatisplus.extension.activerecord.Model")
+    #elseif(${pkg} == "com.baomidou.mybatisplus.annotation.TableName")
+    #else
+    import ${pkg};
+    #end
+#end
+#if(${swagger2})
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+#end
+#if(${entityLombokModel})
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Builder;
+    #if(${chainModel})
+    import lombok.experimental.Accessors;
+    #end
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+
+import com.cnatii.mom.common.tenant.core.TenantEntity;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+#end
+
+/**
+ * <p>
+ * $!{table.comment}
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+    #if(${entityLombokModel})
+    @Data
+        #if(${superEntityClass})
+        @EqualsAndHashCode(callSuper = true)
+        #else
+        @EqualsAndHashCode(callSuper = false)
+        #end
+        #if(${chainModel})
+        @Accessors(chain = true)
+        #end
+    @Builder
+    #end
+    #if(${swagger2})
+    @ApiModel(value = "${entity}对象", description = "$!{table.comment}")
+    #end
+    ###if(${superEntityClass})
+    ##public class ${entity} extends ${superEntityClass}#*#if(${activeRecord})<${entity}>#end*# {
+    ###elseif(${activeRecord})
+    ##public class ${entity} extends Model<${entity}> {
+    ###else
+public class ${entity} extends TenantEntity implements Serializable{
+###end
+
+#if(${entitySerialVersionUID})
+private static final long serialVersionUID=1L;
+#end
+## ----------  BEGIN 字段循环遍历  ----------
+#foreach($field in ${table.fields})
+    #if(${field.keyFlag})
+        #set($keyPropertyName=${field.propertyName})
+    #end
+    #if("$!field.comment" != "" && ${field.capitalName} != "Creator" && ${field.capitalName} != "Updater"
+    && ${field.capitalName} != "CreateTime" && ${field.capitalName} != "UpdateTime" && ${field.capitalName} != "DelFlag"
+    && ${field.capitalName} != "CreateName" && ${field.capitalName} != "UpdateName" && ${field.capitalName} != "TenantId")
+
+    /**
+     * ${field.comment}
+     */
+        #if(${swagger2})
+        @Schema(description = "${field.comment}")
+        #end
+    #end
+    #if(${field.keyFlag})
+        ## 主键
+        #if(${field.keyIdentityFlag})
+        @TableId(value = "${field.annotationColumnName}", type = IdType.AUTO)
+        private ${field.propertyType} ${field.propertyName};
+        #elseif(!$null.isNull(${idType}) && "$!idType" != "")
+        @TableId(value = "${field.annotationColumnName}", type = IdType.${idType})
+        private ${field.propertyType} ${field.propertyName};
+        #else
+        @TableId(value = "${field.annotationColumnName}", type = IdType.ASSIGN_ID)
+        private ${field.propertyType} ${field.propertyName};
+        #end
+        ###elseif(${field.convert})
+        ##@TableId("${field.annotationColumnName}")
+        ##    private ${field.propertyType} ${field.propertyName};
+        ###end
+        ##    private ${field.propertyType} ${field.propertyName};
+        ## 普通字段
+    #elseif(${field.fill})
+        ## -----   存在字段填充设置   -----
+        #if(${field.convert})
+        @TableField(value = "${field.annotationColumnName}", fill = FieldFill.${field.fill})
+        #end
+    #elseif(${field.convert} && ${field.capitalName} != "Creator" && ${field.capitalName} != "Updater"
+    && ${field.capitalName} != "CreateTime" && ${field.capitalName} != "UpdateTime" && ${field.capitalName} != "DelFlag"
+    && ${field.capitalName} != "CreateName" && ${field.capitalName} != "UpdateName" && ${field.capitalName} != "TenantId")
+    private ${field.propertyType} ${field.propertyName};
+    #end
+    ## 乐观锁注解
+    #if(${versionFieldName}==${field.name})
+    @Version
+    private ${field.propertyType} ${field.propertyName};
+
+
+
+    #end
+
+    ## 逻辑删除注解
+    #if(${logicDeleteFieldName}==${field.name})
+    @TableLogic
+    private ${field.propertyType} ${field.propertyName};
+    #end
+
+
+#end
+## ----------  END 字段循环遍历  ----------
+
+#if(!${entityLombokModel})
+    #foreach($field in ${table.fields})
+        #if(${field.propertyType.equals("boolean")})
+            #set($getprefix="is")
+        #else
+            #set($getprefix="get")
+        #end
+    public ${field.propertyType} ${getprefix}${field.capitalName}(){
+            return ${field.propertyName};
+            }
+        #if(${chainModel})
+        public ${entity} set${field.capitalName}(${field.propertyType} ${field.propertyName}){
+        #else
+        public void set${field.capitalName}(${field.propertyType} ${field.propertyName}) {
+        #end
+            this.${field.propertyName} = ${field.propertyName};
+        #if(${chainModel})
+                return this;
+        #end
+            }
+    #end
+    ## --foreach end---
+#end
+## --end of #if(!${entityLombokModel})--
+#if(${entityColumnConstant})
+    #foreach($field in ${table.fields})
+    public static final String ${field.name.toUpperCase()} ="${field.name}" ;
+
+    #end
+#end
+#if(!${entityLombokModel})
+@Override
+public String toString() {
+        return "${entity}{" +
+    #foreach($field in ${table.fields})
+        #if($!{foreach.index}==0)
+                "${field.propertyName}=" + ${field.propertyName} +
+        #else
+                ", ${field.propertyName}=" + ${field.propertyName} +
+        #end
+    #end
+        "}";
+        }
+#end
+        }

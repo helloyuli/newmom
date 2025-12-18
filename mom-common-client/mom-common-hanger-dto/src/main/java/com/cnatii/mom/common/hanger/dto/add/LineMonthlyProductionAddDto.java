@@ -1,0 +1,113 @@
+package com.cnatii.mom.common.hanger.dto.add;
+
+import lombok.Data;
+import lombok.Builder;
+import lombok.experimental.Accessors;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * <p>
+ * 吊挂产线月计划产值表DTO
+ * </p>
+ *
+ * @author lfh
+ * @since 2025-03-20
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Accessors(chain = true)
+@Builder
+public class LineMonthlyProductionAddDto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    /**
+     * 是否跳过自动填充数据（更新人，更新时间等）
+     */
+    private Boolean isAutoFill;
+    /**
+     * 是否自动填充数据（更新人，更新时间等）-特殊情况(无登录)
+     */
+    private Boolean isAutoFillSpecial;
+
+    /**
+     * 租户号
+     */
+    private String tenantId;
+
+    /**
+     * 产线id
+     */
+    private String lineId;
+
+    /**
+     * 月产值(万元)
+     */
+    private BigDecimal monthlyProduction;
+
+    /**
+     * 年份
+     */
+    private Integer yearName;
+
+    /**
+     * 月份
+     */
+    private Integer monthName;
+
+    /**
+     * 创建人
+     */
+    private String creator;
+
+    /**
+     * 创建人名称
+     */
+    private String createName;
+
+    /**
+     * 修改人
+     */
+    private String updater;
+
+    /**
+     * 修改人名称
+     */
+    private String updateName;
+
+    /**
+     * 修改时间
+     */
+    private LocalDateTime updateTime;
+
+    /**
+     * 删除标识
+     */
+    private Boolean delFlag;
+
+    /**
+     * 部门班组id
+     */
+    private String deptId;
+
+    /**
+     * 计划产量
+     */
+    private BigDecimal plannedProduction;
+
+    /**
+     * 款式id
+     */
+    private String modelId;
+
+    /**
+     * 款号
+     */
+    private String modelCode;
+
+}

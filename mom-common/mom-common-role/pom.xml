@@ -1,0 +1,44 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cnatii</groupId>
+        <artifactId>mom-common</artifactId>
+        <version>1.0</version>
+    </parent>
+    <artifactId>mom-common-role</artifactId>
+
+    <name>mom-common-role</name>
+
+    <description>
+        mom-common-role 接口权限
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.cnatii</groupId>
+            <artifactId>mom-common-json</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.cnatii</groupId>
+            <artifactId>mom-common-satoken</artifactId>
+            <version>1.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.swagger.core.v3</groupId>
+            <artifactId>swagger-annotations-jakarta</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.cnatii</groupId>
+            <artifactId>mom-common-system-client</artifactId>
+            <version>1.0</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cnatii</groupId>
+            <artifactId>mom-common-redis</artifactId>
+            <version>1.0</version>
+        </dependency>
+    </dependencies>
+</project>

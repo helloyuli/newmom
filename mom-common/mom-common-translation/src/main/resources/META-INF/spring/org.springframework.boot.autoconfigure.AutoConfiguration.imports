@@ -1,0 +1,5 @@
+com.cnatii.mom.common.translation.config.TranslationConfig
+com.cnatii.mom.common.translation.core.impl.DeptNameTranslationImpl
+com.cnatii.mom.common.translation.core.impl.DictTypeTranslationImpl
+com.cnatii.mom.common.translation.core.impl.OssUrlTranslationImpl
+com.cnatii.mom.common.translation.core.impl.UserNameTranslationImpl

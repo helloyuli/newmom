@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ModelDao">
+
+    <!--<select id="selectOrderStatisticList" resultType="com.cnatii.mom.common.product.dto.view.ModelViewDto">
+        select b.model_code,
+               b.style_classify_name,
+               b.brand_name,
+               b.quarter_dictionary_detail_name,
+               b.stage_dictionary_detail_name,
+               b.sex_dictionary_detail_name,
+               b.ud_clothing_dictionary_detail_name,
+               b.knit_woven_dictionary_detail_name,
+               b.topic_name,
+               b.series_name,
+               b.business_piece_name,
+               b.list_time,
+               b.id,
+               sum(a.number) as 'order_num'
+        from product_order_details a
+                 INNER join product_model b on a.style_id = b.id and a.del_flag = 0 and b.del_flag = 0
+            ${ew.getCustomSqlSegment}
+        group by b.model_code, b.style_classify_name, b.brand_name, b.quarter_dictionary_detail_name,
+            b.stage_dictionary_detail_name, b.sex_dictionary_detail_name, b.ud_clothing_dictionary_detail_name,
+            b.knit_woven_dictionary_detail_name, b.topic_name, b.series_name, b.business_piece_name, b.list_time, b.id
+        order by b.list_time desc
+    </select>-->
+    <!-- 测试提出按照销售订单创建时间对相应款式进行排序 by sxm 24/3/4 -->
+    <select id="selectOrderStatisticList" resultType="com.cnatii.mom.common.product.dto.view.ModelViewDto">
+        SELECT a.model_code,
+        a.style_classify_name,
+        a.brand_name,
+        a.quarter_dictionary_detail_name,
+        a.stage_dictionary_detail_name,
+        a.sex_dictionary_detail_name,
+        a.ud_clothing_dictionary_detail_name,
+        a.knit_woven_dictionary_detail_name,
+        a.topic_name,
+        a.series_name,
+        a.business_piece_name,
+        a.list_time,
+        a.id
+        FROM product_model a join
+        (SELECT style_id
+        FROM `product_order`
+        WHERE del_flag = 0
+        GROUP BY style_id
+        ORDER BY MAX(create_time) DESC) b on b.style_id = a.id and a.del_flag = 0
+        <if test="ew.getCustomSqlSegment != null and ew.getCustomSqlSegment != ''">
+            ${ew.getCustomSqlSegment}
+        </if>
+<!--        <if test="ew.getCustomSqlSegment == null or ew.getCustomSqlSegment == ''">-->
+<!--            where-->
+<!--        </if>-->
+--         b.style_id = a.id
+--         AND a.del_flag = 0
+    </select>
+    <select id="statisticsPage" resultType="com.cnatii.mom.common.product.dto.view.ModelViewDto">
+        SELECT distinct a.id,
+                        a.model_code,
+                        c.suit as suit
+        FROM product_model a
+                 LEFT JOIN product_order b ON a.id = b.style_id
+                 LEFT JOIN product_model_colour_group c on c.model_id = a.id
+            ${ew.getCustomSqlSegment}
+    </select>
+
+</mapper>

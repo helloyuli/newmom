@@ -1,0 +1,18 @@
+package com.cnatii.mom.product.dao;
+
+import com.cnatii.mom.product.entity.MasterPlanItem;
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * <p>
+ * 主计划表订单明细表 Dao 接口
+ * </p>
+ *
+ * @author hcy
+ * @since 2024-05-26
+ */
+@Mapper
+public interface MasterPlanItemDao extends BaseMapper<MasterPlanItem> {
+
+}

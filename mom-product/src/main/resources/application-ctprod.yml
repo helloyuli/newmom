@@ -1,0 +1,15 @@
+spring:
+  cloud:
+    nacos:
+      username: nacos
+      password: 7yw%GLJK#@e
+      server-addr: http://${NACOS_HOST:10.205.1.38}:${NACOS_PORT:80}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:52f2f33c-1852-4578-aa12-f78ac20eb5bf}
+      config:
+        namespace: ${NACOS_NAMESPACE:52f2f33c-1852-4578-aa12-f78ac20eb5bf}
+  config:
+    import:
+      - optional:nacos:application-common.yaml
+      - optional:nacos:datasource.yaml
+      - optional:nacos:${spring.application.name}.yaml

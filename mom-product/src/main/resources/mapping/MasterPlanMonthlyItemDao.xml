@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.MasterPlanMonthlyItemDao">
+
+
+    <select id="queryMasterPlanMonthlyItemPage" resultType="com.cnatii.mom.product.entity.MasterPlanMonthlyItem"
+            parameterType="com.cnatii.mom.product.dto.query.MasterPlanMonthlyItemQueryDto">
+        SELECT
+        i.*
+        FROM product_master_plan_monthly_item i
+        LEFT JOIN product_master_plan_monthly m ON m.id = i.master_plan_monthly_id
+        <where>
+            i.del_flag = 0
+            and m.del_flag = 0
+            <if test="likeModelCode != null and likeModelCode != ''">
+                AND i.model_code like concat('%',#{likeModelCode},'%')
+            </if>
+            <if test="teamId != null and teamId != ''">
+                AND i.team_id = #{teamId}
+            </if>
+            <if test="startPlanLaunchDate != null">
+                AND i.plan_launch_date >= #{startPlanLaunchDate}
+            </if>
+            <if test="endPlanLaunchDate != null">
+                AND i.plan_launch_date &lt;= #{endPlanLaunchDate}
+            </if>
+            <if test="planStatus != null">
+                AND m.plan_status = #{planStatus}
+            </if>
+        </where>
+        order by i.create_time desc
+    </select>
+
+
+</mapper>

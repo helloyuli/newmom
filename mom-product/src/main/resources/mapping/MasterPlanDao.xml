@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.MasterPlanDao">
+
+
+    <select id="queryAllocationData" resultType="com.cnatii.mom.product.vo.output.MasterPlanIAllocationVo">
+
+        SELECT a.hanger_line_id,
+        a.hanger_line_code,
+        a.hanger_line_name,
+        a.id as master_plan_id,
+        a.people_number,
+        a.sah,
+        a.total_order_num,
+        a.allocation_num,
+        a.reserve_ratio,
+        a.before_plan_target_num,
+        a.after_plan_target_num,
+        a.efficiency,
+        a.product_day,
+        a.plan_launch_date,
+        a.plan_offline_date,
+        a.wait_order_pool_id,
+        b.order_id,
+        b.wait_order_pool_item_id,
+        b.order_delivery_time,
+        b.id as master_plan_item_id,
+        b.order_num,
+        b.complete_order_num,
+        b.start_order_num,
+        b.budget_order_num,
+        b.order_delivery_time
+        FROM product_master_plan a
+        LEFT JOIN product_master_plan_item b ON a.id = b.master_plan_id
+        AND b.del_flag = 0
+        WHERE
+        a.del_flag = 0
+        <if test="waitOrderPoolId != null and waitOrderPoolId != ''">
+            and a.wait_order_pool_id = #{waitOrderPoolId}
+        </if>
+        <if test="hangerLineId != null and hangerLineId != ''">
+            and a.hanger_line_id = #{hangerLineId}
+        </if>
+        <if test="useState != null">
+            and a.use_state = #{useState}
+        </if>
+        <if test="planStatus != null">
+            and a.plan_status = #{planStatus}
+        </if>
+        <if test="nePlanStatus != null">
+            and a.plan_status != #{nePlanStatus}
+        </if>
+        <if test="planStatusList != null and planStatusList.size() > 0">
+            AND a.plan_status IN
+            <foreach collection="planStatusList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="idList != null and idList.size() > 0">
+            AND a.id IN
+            <foreach collection="idList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        ORDER BY
+        b.order_delivery_time ASC
+
+    </select>
+</mapper>

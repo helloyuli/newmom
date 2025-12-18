@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.third.dao.iot.IIotDao">
+    <select id="getIotDeviceEnergy" resultType="com.cnatii.mom.common.third.dto.iot.IotDeviceEnergyDto">
+        SELECT
+        a.monitor_name,a.assets_code,a.`day`,a.group_name,a.name_path,maxTb.used as maxUsed,
+        maxTb.used - minTb.used AS used
+        FROM (
+        SELECT b.monitor_name,d.assets_code,c.`day`,g.group_name,g.name_path,max(c.id) max_id,min(c.id) as min_id
+        FROM tb_device_iot_meta a
+        inner join bapp_energy.tb_energy_monitor b on a.iot_device_id=b.iot_device_id and b.deleted=0
+        inner join bapp_energy.tb_energy_data c on c.deviceid=a.iot_device_id
+        inner join tb_device d on a.device_id=d.id and d.deleted=0
+        inner join tb_device_group g on g.id=d.biz_id and g.deleted=0
+        where a.deleted=0 and YEAR(c.create_at) = #{year} and MONTH(c.create_at) = #{month}
+        <if test="monitorName != null and monitorName != ''">
+            and b.monitor_name like CONCAT('%',#{monitorName},'%')
+        </if>
+        <if test="namePath != null and namePath != ''">
+            and
+            <foreach collection="namePath.split(',')" index="index" item="item" separator=" or " open="(" close=")">
+                g.name_path like concat(#{item}, '%')
+            </foreach>
+        </if>
+        <if test="monitorIds != null and monitorIds.size()>0">
+            and b.id in
+            <foreach collection="monitorIds" item="monitorId" open="(" close=")" separator=",">
+                #{monitorId}
+            </foreach>
+        </if>
+        GROUP BY b.monitor_name,d.assets_code,c.`day`,g.group_name,g.name_path
+        ) AS a
+        JOIN bapp_energy.tb_energy_data AS maxTb ON a.max_id = maxTb.id
+        JOIN bapp_energy.tb_energy_data AS minTb ON a.min_id = minTb.id
+        order by monitor_name,day
+    </select>
+    <select id="getIotDeviceNowTotalEnergy" resultType="com.cnatii.mom.common.third.dto.iot.IotDeviceEnergyDto">
+        SELECT d.monitor_name,b.`code` as deviceCode
+        FROM  tb_device_iot_meta  a
+        inner join bapp_energy.tb_energy_monitor d on a.iot_device_id=d.iot_device_id and d.deleted=0
+        inner join  tb_device  b on a.device_id=b.id and b.deleted=0
+        inner join tb_device_group  c on b.biz_id = c.id and c.deleted=0
+        where  a.deleted=0
+        <if test="namePath != null and namePath != ''">
+            and
+            <foreach collection="namePath.split(',')" index="index" item="item" separator=" or " open="(" close=")" >
+                c.name_path like concat(#{item}, '%')
+            </foreach>
+        </if>
+        <if test="monitorName != null and monitorName != ''">
+            and d.monitor_name like CONCAT('%',#{monitorName},'%')
+        </if>
+        order by monitor_name
+    </select>
+</mapper>

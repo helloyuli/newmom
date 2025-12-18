@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.data.dao.BusinessPieceDao">
+
+    <resultMap id="BusinessPieceResult" type="com.cnatii.mom.data.vo.result.BusinessPieceResultDto">
+        <id column="id" property="id"/>
+        <result column="series_id" property="seriesId"/>
+        <result column="code" property="code"/>
+        <result column="name" property="name"/>
+    </resultMap>
+
+    <select id="queryBusinessPieceBySeriesIdList" resultMap="BusinessPieceResult">
+        select a.id, b.series_id, a.code, a.name
+        from data_business_piece a
+        join data_series_business_piece b on b.business_piece_id = a.id
+        where a.del_flag = 0 and b.series_id in
+        <foreach collection="seriesIdList" index="index" item="item" open="(" close=")" separator=",">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

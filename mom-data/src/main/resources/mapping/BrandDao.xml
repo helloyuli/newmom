@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.data.dao.BrandDao">
+
+    <resultMap id="BrandResult" type="com.cnatii.mom.data.vo.result.BrandResultDto">
+        <id property="id" column="id"/>
+        <result property="brandCode" column="brand_code"/>
+        <result property="brandName" column="brand_name"/>
+        <result property="businessPieceId" column="business_piece_id"/>
+    </resultMap>
+
+    <select id="queryListByBusinessPieceIdList" resultMap="BrandResult">
+        select a.id, a.brand_code, a.brand_name, b.business_piece_id
+        from data_brand a
+        join data_brand_business_piece b on b.brand_id = a.id
+        where b.business_piece_id in
+        <foreach collection="pieceIdList" index="index" item="item"
+        open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

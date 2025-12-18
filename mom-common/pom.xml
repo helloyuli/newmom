@@ -1,0 +1,38 @@
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cnatii</groupId>
+        <artifactId>mom</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <modules>
+        <module>mom-common-core</module>
+        <module>mom-common-elasticsearch</module>
+        <module>mom-common-enum</module>
+        <module>mom-common-excel</module>
+        <module>mom-common-generator</module>
+        <module>mom-common-idempotent</module>
+        <module>mom-common-json</module>
+        <module>mom-common-log</module>
+        <module>mom-common-logstash</module>
+        <module>mom-common-mybatis</module>
+        <module>mom-common-oss</module>
+        <module>mom-common-prometheus</module>
+        <module>mom-common-redis</module>
+        <module>mom-common-satoken</module>
+        <module>mom-common-security</module>
+        <module>mom-common-skylog</module>
+        <module>mom-common-tenant</module>
+        <module>mom-common-translation</module>
+        <module>mom-common-web</module>
+        <module>mom-common-entity</module>
+        <module>mom-common-role</module>
+    </modules>
+
+
+    <artifactId>mom-common</artifactId>
+    <packaging>pom</packaging>
+
+</project>

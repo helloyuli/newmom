@@ -1,0 +1,100 @@
+package ${package.Service};
+
+import com.cnatii.mom.common.$!{package.ModuleName}.client.$!{entity}Client;
+import com.github.pagehelper.PageInfo;
+import org.springframework.stereotype.Component;
+
+
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment}
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Component
+public class ${entity}ClientFallback implements ${entity}Client {
+    ##
+    ##    /**
+    ##     * 新增$!{table.comment}信息
+    ##     *
+    ##     * @param add${entity}Dto 新增$!{table.comment}信息
+    ##     * @return 新增$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean add(Add${entity}Dto add${entity}Dto) {
+    ##        throw new RuntimeException("访问接口异常");
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 更新$!{table.comment}信息
+    ##     *
+    ##     * @param modify${entity}Dto 更新$!{table.comment}信息
+    ##     * @return 更新$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean update(Modify${entity}Dto modify${entity}Dto) {
+    ##        throw new RuntimeException("访问接口异常");
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 删除$!{table.comment}信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 删除$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean delete(Long id){
+    ##        throw new RuntimeException("访问接口异常");
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 根据$!{table.comment}ID查询审核单信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 根据$!{table.comment}ID查询$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public View${entity}Dto queryById(Long id) {
+    ##        throw new RuntimeException("访问接口异常");
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 根据条件查询$!{table.comment} 信息
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment} 信息
+    ##     */
+    ##    @Override
+    ##    public View${entity}Dto queryByModel(Query${entity}Dto query${entity}Dto){throw new RuntimeException();}
+    ##
+    ##    /**
+    ##     * 查询$!{table.comment}列表（不分页）
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @Override
+    ##    public List<View${entity}Dto> queryList(Query${entity}Dto query${entity}Dto) {
+    ##        throw new RuntimeException("访问接口异常");
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 分页查询$!{table.comment}列表
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @Override
+    ##    public PageInfo<View${entity}Dto> queryPage(Query${entity}Dto query${entity}Dto) {
+    ##        throw new RuntimeException("访问接口异常");
+    ##    }
+}

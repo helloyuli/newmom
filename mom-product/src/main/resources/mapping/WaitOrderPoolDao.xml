@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.WaitOrderPoolDao">
+
+    <select id="selectOrderApproveBind"
+            resultType="com.cnatii.mom.common.product.dto.view.WaitOrderPoolViewDto">
+
+        select
+        a.id as model_id,
+        a.model_code,
+        a.style_classify_id,
+        a.style_classify_name,
+        a.brand_id,
+        a.brand_name,
+        a.quarter_dictionary_detail_name,
+        a.quarter_dictionary_detail_code,
+        a.stage_dictionary_detail_name,
+        a.stage_dictionary_detail_code,
+        b.id,
+        b.sah,
+        b.total_order_num,
+        b.produce_status,
+        b.bind_status,
+        b.wait_order_pool_id_joint,
+        b.stage_dictionary_detail_name_joint
+        from product_model a
+        left join product_wait_order_pool b on a.id = b.model_id and a.del_flag = 0 and b.del_flag = 0
+        where
+        (b.produce_status IS NULL OR b.produce_status != 3 )
+
+        <if test="bindStatus != null">
+            and b.bind_status = #{bindStatus}
+        </if>
+        <if test="spreaderStatusList != null and spreaderStatusList.size() > 0">
+            AND b.spreader_status IN
+            <foreach collection="spreaderStatusList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        <if test="modelIdList != null and modelIdList.size() > 0">
+            AND a.id IN
+            <foreach collection="modelIdList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+
+        <if test="styleClassifyName != null and styleClassifyName != ''">
+            and a.style_classify_name = #{styleClassifyName}
+        </if>
+
+        <if test="brandId != null and brandId != ''">
+            and a.brand_id = #{brandId}
+        </if>
+        <if test="quarterDictionaryDetailCode != null and quarterDictionaryDetailCode != ''">
+            and a.quarter_dictionary_detail_code = #{quarterDictionaryDetailCode}
+        </if>
+        <if test="stageDictionaryDetailCode != null and stageDictionaryDetailCode != ''">
+            and a.stage_dictionary_detail_code = #{stageDictionaryDetailCode}
+        </if>
+
+        order by a.id desc
+
+    </select>
+</mapper>

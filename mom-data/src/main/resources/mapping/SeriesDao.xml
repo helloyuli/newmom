@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.data.dao.SeriesDao">
+
+    <resultMap id="SeriesResult" type="com.cnatii.mom.data.vo.result.SeriesResultDto">
+        <id property="id" column="id"/>
+        <result property="topicId" column="topic_id"/>
+        <result property="code" column="code"/>
+        <result property="name" column="name"/>
+    </resultMap>
+
+
+    <select id="querySeriesByTopicIdList" resultType="com.cnatii.mom.data.vo.result.SeriesResultDto">
+        select a.id , b.topic_id, a.code, a.name
+        from data_series a
+        join data_topic_series b on b.series_id = a.id
+        where b.topic_id in 
+        <foreach collection="topicIdList" index="index" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

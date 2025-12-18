@@ -1,0 +1,123 @@
+package com.cnatii.mom.common.report.dto.view;
+
+import lombok.Builder;
+import lombok.Data;
+import lombok.experimental.Accessors;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.io.Serial;
+import java.math.BigDecimal;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+/**
+ * <p>
+ * 补片单价维护表DTO
+ * </p>
+ *
+ * @author WangY
+ * @since 2024-10-14
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Accessors(chain = true)
+@Builder
+public class PatchworkPriceMaintainViewDto implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID=1L;
+
+    /**
+     * 主键
+     */
+    private String id;
+
+    /**
+     * 租户号
+     */
+    private String tenantId;
+
+    /**
+     * 月份
+     */
+    private String month;
+
+    /**
+     * 款号
+     */
+    private String modelCode;
+
+    /**
+     * 款式
+     */
+    private String styleClassifyName;
+
+    /**
+     * 季度-字典表详情-name
+     */
+    private String quarterDictionaryDetailName;
+
+    /**
+     * 季度-字典表详情-code
+     */
+    private String quarterDictionaryDetailCode;
+
+    /**
+     * 阶段-字典表详情-name
+     */
+    private String stageDictionaryDetailName;
+
+    /**
+     * 阶段-字典表详情-name
+     */
+    private String stageDictionaryDetailCode;
+
+    /**
+     * 订单总数量
+     */
+    private Long orderSumNum;
+
+    /**
+     * 补片工价
+     */
+    private BigDecimal patchworkLaborPrice;
+
+    /**
+     * 创建人
+     */
+    private String creator;
+
+    /**
+     * 创建人名称
+     */
+    private String createName;
+
+    /**
+     * 创建时间
+     */
+    private LocalDateTime createTime;
+
+    /**
+     * 修改人
+     */
+    private String updater;
+
+    /**
+     * 修改人名称
+     */
+    private String updateName;
+
+    /**
+     * 修改时间
+     */
+    private LocalDateTime updateTime;
+
+    /**
+     * 删除标识
+     */
+    private Boolean delFlag;
+
+}

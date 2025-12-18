@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.report.dao.MatingStatisticItemDao">
+
+    <select id="queryMinByWorkshop" resultType="java.lang.Integer">
+        SELECT sum(number)
+        FROM (select min(number) as number
+              from report_mating_statistic_item t
+              where del_flag = 0
+                and t.model_id = #{query.modelId}
+                and t.workshop_id = #{query.workshopId}
+                and t.instruct_form_code = #{query.instructFormCode}
+              GROUP BY model_part_id) as a
+    </select>
+</mapper>

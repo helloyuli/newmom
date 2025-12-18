@@ -1,0 +1,2 @@
+com.cnatii.mom.common.satoken.config.SaTokenConfiguration
+com.cnatii.mom.common.satoken.config.CustomFeignInterceptor

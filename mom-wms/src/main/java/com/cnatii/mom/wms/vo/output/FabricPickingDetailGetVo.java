@@ -1,0 +1,99 @@
+package com.cnatii.mom.wms.vo.output;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * <p>
+ * 领料单明细VO
+ * </p>
+ *
+ * @author fyname
+ * @since 2023-10-13
+ */
+@Data
+@Accessors(chain = true)
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Schema(description = "领料单明细VO")
+public class FabricPickingDetailGetVo implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Schema(description = "领料单详情主键")
+    private String id;
+
+    @Schema(description = "租户id")
+    private String tenantId;
+
+    @Schema(description = "领料单主键")
+    private String fabricPickingId;
+
+    @Schema(description = "物料编码")
+    private String materialCode;
+
+    @Schema(description = "物料名称")
+    private String materialName;
+
+    @Schema(description = "物料颜色")
+    private String materialColor;
+
+    @Schema(description = "单位")
+    private String inventoryUnit;
+    /**
+     * 单位转一下，省的前端又要转
+     */
+    private String unit;
+
+    @Schema(description = "库存数量")
+    private BigDecimal inventoryNumber;
+
+    @Schema(description = "裁剪应用码数")
+    private BigDecimal appCode;
+
+    @Schema(description = "应用数")
+    private BigDecimal appNumber;
+
+    @Schema(description = "已发数量")
+    private BigDecimal issuedNumber;
+
+    @Schema(description = "布种")
+    private String partCode;
+
+    @Schema(description = "创建人")
+    private String creator;
+
+    @Schema(description = "创建人名称")
+    private String createName;
+
+    @Schema(description = "创建时间")
+    private LocalDateTime createTime;
+
+    @Schema(description = "修改人")
+    private String updater;
+
+    @Schema(description = "修改人名称")
+    private String updateName;
+
+    @Schema(description = "修改时间")
+    private LocalDateTime updateTime;
+
+
+    /**
+     * 单位转一下，省的前端又要转
+     * @return
+     */
+    public String getUnit() {
+        unit = inventoryUnit;
+        return unit;
+    }
+}

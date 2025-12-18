@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ModelTemplateDao">
+
+    <!-- 模板报表查询（按创建人分组，后续关联班组信息） -->
+    <select id="queryTemplateReport" resultType="com.cnatii.mom.product.vo.output.ModelTemplateReportGetVo">
+        SELECT
+            mt.id as templateId,
+            DATE_FORMAT(mt.create_time, '%Y-%m') as month,
+            mt.creator as creator,
+            1 as orderCount,
+            COALESCE(detail_agg.template_count, 0) as templateCount,
+            COALESCE(lend_agg.return_count, 0) as returnCount,
+            COALESCE(detail_agg.avg_weight, 0) as avgWeight,
+            COALESCE(lend_agg.return_times, 0) as returnTimes
+        FROM
+            product_model_template mt
+            LEFT JOIN (
+                -- 按模板ID聚合明细表数据
+                SELECT
+                    template_id,
+                    SUM(apply_number) as template_count,
+                    -- 计算平均克重：每张板材平均重量 = Σ(总重量/张数) / 记录数
+                    ROUND(AVG(CASE WHEN finish_number > 0 THEN CAST(board_weight AS DECIMAL(10,2)) / finish_number ELSE NULL END), 2) as avg_weight
+                FROM product_model_template_detail
+                GROUP BY template_id
+            ) detail_agg ON mt.id = detail_agg.template_id
+            LEFT JOIN (
+                -- 按模板ID聚合借还明细表数据
+                SELECT
+                    template_id,
+                    SUM(CASE WHEN lend_type = 1 THEN lend_number ELSE 0 END) as return_count,
+                    SUM(CASE WHEN lend_type = 1 THEN 1 ELSE 0 END) as return_times
+                FROM product_model_template_lend_detail
+                GROUP BY template_id
+            ) lend_agg ON mt.id = lend_agg.template_id
+        WHERE
+            mt.create_time BETWEEN #{startMonth}
+          AND #{endMonth}
+          AND mt.del_flag = 0
+        ORDER BY
+            month, creator
+    </select>
+
+    <!-- 查询模板创建人列表 -->
+    <select id="queryTemplateCreators" resultType="java.lang.String">
+        SELECT DISTINCT mt.creator
+        FROM product_model_template mt
+        WHERE mt.plan_finish_date BETWEEN #{startMonth} AND #{endMonth}
+          AND mt.del_flag = false
+          AND mt.creator IS NOT NULL
+    </select>
+
+</mapper>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.pdm.dao.ModelMessageConsumptionDao">
+
+    <select id="queryMyMessageList"
+            resultType="com.cnatii.mom.common.pdm.dto.view.ModelMessageConsumptionViewDto">
+        select
+            a.*,
+            b.sender_id,
+            b.sender,
+            b.model_id,
+            b.model_code,
+            b.content,
+            b.recipient
+        from pdm_model_message_consumption a
+        left join pdm_model_message_record b on a.message_pid_id = b.id and b.pid = 0 and b.del_flag = 0
+        ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

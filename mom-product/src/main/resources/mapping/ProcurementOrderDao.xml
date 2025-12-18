@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ProcurementOrderDao">
+
+    <select id="queryOrderList" resultType="com.cnatii.mom.common.product.dto.view.ProcurementOrderViewDto">
+        select DISTINCT a.*,
+                        c.knit_woven_dictionary_detail_name,-- 针梭织
+                        c.develop_dictionary_detail_name,-- 大货成衣厂
+                        c.business_piece_name,-- 业务板块
+                        c.series_name,-- 系列
+                        c.story_pack,-- 故事包
+                        b.order_batch_name -- 订单批次
+        from product_procurement_order a
+            left join product_model c on c.id = a.model_id and c.del_flag = 0
+            left join product_order b on b.procurement_order_id = a.id and b.del_flag = 0
+            ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

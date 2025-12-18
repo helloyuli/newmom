@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.system.dao.UserUsedDailyDao">
+
+    <select id="selectUserTypeCount"
+            resultType="com.cnatii.mom.common.system.dto.view.UserUsedDailyUserSummaryViewDto">
+        select count(1) as quantity, user_type as userType
+        from (select work_no, user_type
+              from system_user_used_daily
+              where tenant_id = #{query.tenantId}
+                and used_date between #{query.startTime} and #{query.endTime}
+              GROUP BY work_no, user_type) a
+        GROUP BY user_type
+    </select>
+    <select id="selectModuleNameCount" resultType="java.lang.Integer">
+        select count(1)
+        from (select module_name
+              from system_user_used_daily
+              where tenant_id = #{query.tenantId}
+                and used_date between #{query.startTime} and #{query.endTime}
+              GROUP BY module_name) a
+    </select>
+    <select id="selectUsedDateCount" resultType="java.lang.Integer">
+        select count(1)
+        from (select used_date
+              from system_user_used_daily
+              where tenant_id = #{query.tenantId}
+                and used_date between #{query.startTime} and #{query.endTime}
+              GROUP BY used_date) a
+    </select>
+    <select id="selectUserDaySummary" resultType="java.lang.Integer">
+        select count(1)
+        from (select work_no, used_date
+              from system_user_used_daily
+              where tenant_id = #{query.tenantId}
+                and used_date between #{query.startTime} and #{query.endTime}
+              GROUP BY work_no, used_date) a
+    </select>
+    <select id="selectClickFrequencySummary" resultType="java.lang.Integer">
+        select sum(click_frequency)
+        from system_user_used_daily
+        where tenant_id = #{query.tenantId}
+          and used_date between #{query.startTime} and #{query.endTime}
+    </select>
+    <select id="selectUseFunctionCount" resultType="java.lang.Integer">
+        select count(1)
+        from (select module_name, function_name
+              from system_user_used_daily
+              where tenant_id = #{query.tenantId}
+                and used_date between #{query.startTime} and #{query.endTime}
+              GROUP BY module_name, function_name) a
+    </select>
+    <select id="queryUserListByDate" resultType="java.lang.String">
+        select distinct work_no
+        from system_user_used_daily
+        where 1=1
+        <if test=" query.tenantId != null  ">
+            and tenant_id = #{query.tenantId}
+        </if>
+        and used_date between #{query.startTime} and #{query.endTime}
+    </select>
+    <select id="selectUserCount"
+            resultType="com.cnatii.mom.common.system.dto.view.UserUsedDailyUserSummaryViewDto">
+        select count(1) as quantity, work_no as workNo
+        from (select work_no, used_date
+              from system_user_used_daily
+              where tenant_id = #{query.tenantId}
+                and used_date between #{query.startTime} and #{query.endTime}
+              GROUP BY work_no, used_date) a
+        GROUP BY work_no
+    </select>
+    <select id="selectUseMenuData" resultType="com.cnatii.mom.common.system.dto.view.UserUsedMenuViewDto">
+        select a.menu_code, b.function_path, b.function_name, c.quantity
+        from system_function_menu_map a
+                 LEFT JOIN system_function b on a.function_id = b.id
+                 LEFT JOIN (select function_path, sum(c.click_frequency) as quantity
+                            from system_user_used_daily c
+                            where tenant_id = #{query.tenantId}
+                              and used_date between #{query.startTime} and #{query.endTime}
+                            GROUP BY function_path) c on b.function_path = c.function_path
+    </select>
+    <select id="selectUserUseMenuFunction"
+            resultType="com.cnatii.mom.system.vo.export.UserUsedSummaryVo">
+        select a.menu_code, b.function_path, b.function_name, c.work_no, c.user_name, c.quantity
+        from system_function_menu_map a
+                 LEFT JOIN system_function b on a.function_id = b.id
+                 LEFT JOIN (select function_path, work_no, user_name, sum(c.click_frequency) as quantity
+                            from system_user_used_daily c
+                            where tenant_id = #{query.tenantId}
+                              and used_date between #{query.startTime} and #{query.endTime}
+                            GROUP BY function_path, work_no, user_name) c on b.function_path = c.function_path
+    </select>
+    <select id="selectUserUseMenu" resultType="com.cnatii.mom.system.vo.export.UserUsedSummaryVo">
+        select menu_code, work_no, user_name, sum(quantityNum) as quantity
+        from system_function_menu_map a
+                 LEFT JOIN system_function b on a.function_id = b.id
+                 LEFT JOIN (select function_path, work_no, user_name, sum(c.click_frequency) as quantityNum
+                            from system_user_used_daily c
+                            where tenant_id = #{query.tenantId}
+                              and used_date between #{query.startTime} and #{query.endTime}
+                            GROUP BY function_path, work_no, user_name) c on b.function_path = c.function_path
+        GROUP BY menu_code, work_no, user_name
+    </select>
+</mapper>

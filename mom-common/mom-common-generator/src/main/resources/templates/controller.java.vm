@@ -1,0 +1,192 @@
+package ${package.Controller};
+
+import com.cnatii.mom.common.json.utils.JsonUtils;
+import com.cnatii.mom.common.core.http.Page;
+import com.cnatii.mom.common.core.http.RestResult;
+import com.cnatii.mom.$!{package.ModuleName}.biz.$!{entity}Biz;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.add.$!{entity}AddDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.modify.$!{entity}ModifyDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.query.$!{entity}QueryDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.view.$!{entity}ViewDto;
+import com.cnatii.mom.$!{package.ModuleName}.entity.$!{entity};
+import com.cnatii.mom.$!{package.ModuleName}.mapper.PageMapper;
+import com.cnatii.mom.$!{package.ModuleName}.mapper.$!{entity}Mapper;
+import com.cnatii.mom.$!{package.ModuleName}.vo.input.$!{entity}PostVo;
+import com.cnatii.mom.$!{package.ModuleName}.vo.input.$!{entity}PutVo;
+import com.cnatii.mom.$!{package.ModuleName}.vo.output.$!{entity}GetVo;
+import com.cnatii.mom.$!{package.ModuleName}.vo.query.$!{entity}QueryVo;
+
+import com.github.pagehelper.PageInfo;
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.extern.slf4j.Slf4j;
+import cn.hutool.core.collection.CollUtil;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+import jakarta.validation.Valid;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment} 前端控制器
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Slf4j
+    #if(${restControllerStyle})
+    @RestController
+    #else
+    @Controller
+    #end
+@Validated
+@RequestMapping("/#if(${controllerMappingHyphenStyle})${controllerMappingHyphen}#else${table.entityPath}#end")
+@Tag(name = "$!{table.comment}")
+#if(${kotlin})
+class ${table.controllerName}#if(${superControllerClass}) : ${superControllerClass}()#end
+#else
+    #if(${superControllerClass})
+    public class ${table.controllerName} extends ${superControllerClass} {
+    #else
+    public class ${table.controllerName} {
+    #end
+
+private final ${entity}Biz biz;
+
+@Autowired(required = false)
+public ${entity}Controller(${entity}Biz biz){
+        this.biz=biz;
+        }
+
+
+/**
+ * 生成$!{table.comment}
+ *
+ * @param post${entity}Vo 生成$!{table.comment}vo
+ * @return 新增结果
+ */
+@PostMapping("/create")
+@Operation(summary = "新增$!{table.comment}")
+public RestResult<String> add(@RequestBody @Valid ${entity}PostVo post${entity}Vo){
+
+        // 1、新增处理
+    ${entity}AddDto addDto= ${entity}Mapper.INSTANCE.postVo2Dto(post${entity}Vo);
+
+        Boolean addFlg=biz.add(addDto);
+
+        return addFlg?RestResult.success("新增成功"):RestResult.fail("新增失败");
+        }
+
+
+/**
+ * 更新$!{table.comment}
+ *
+ * @param put${entity}Vo 更新$!{table.comment}vo
+ * @return 更新结果
+ */
+@PutMapping("/update")
+@Operation(summary = "更新$!{table.comment}")
+public RestResult<String> update(@RequestBody @Valid ${entity}PutVo put${entity}Vo){
+
+        // 1、更新处理
+    ${entity}ModifyDto modifyDto= ${entity}Mapper.INSTANCE.putVo2Dto(put${entity}Vo);
+
+        Boolean updateFlg=biz.update(modifyDto);
+
+        return updateFlg?RestResult.success("更新成功"):RestResult.fail("更新失败");
+        }
+
+
+/**
+ * 删除$!{table.comment}
+ *
+ * @param id $!{table.comment}Id
+ * @return 删除结果
+ */
+@DeleteMapping("/delete/{id}")
+@Operation(summary = "删除$!{table.comment}")
+public RestResult<String> delete(@PathVariable String id){
+
+        Boolean deleteFlg=biz.delete(id);
+
+        return deleteFlg?RestResult.success("删除成功"):RestResult.fail("删除失败");
+        }
+
+
+/**
+ * 分页查询$!{table.comment}列表
+ *
+ * @param query${entity}Vo 查询$!{table.comment}vo
+ * @return $!{table.comment}列表
+ */
+@PostMapping("/page")
+@Operation(summary = "根据条件分页查询$!{table.comment}列表")
+public RestResult<List<${entity}GetVo>>queryPage(@RequestBody @Valid ${entity}QueryVo query${entity}Vo){
+
+        //1、信息转换处理
+    ${entity}QueryDto query${entity}Dto= ${entity}Mapper.INSTANCE.queryVo2Dto(query${entity}Vo);
+
+        //2、查询处理
+        PageInfo<${entity}ViewDto> pageInfo=biz.query${entity}Page(query${entity}Dto);
+
+        List<${entity}GetVo> getVoList=new ArrayList<>();
+        if(pageInfo!=null){
+        getVoList= ${entity}Mapper.INSTANCE.viewDtoList2Vo(pageInfo.getList());
+        }
+
+        Page page=PageMapper.INSTANCE.mapping(pageInfo);
+        return RestResult.success(getVoList,page);
+        }
+
+
+/**
+ * 查询$!{table.comment}列表（不分页）
+ *
+ * @param query${entity}Vo 查询$!{table.comment}vo
+ * @return $!{table.comment}列表
+ */
+@PostMapping("/queryList")
+@Operation(summary = "根据条件查询$!{table.comment}列表")
+public RestResult<List<$!{entity}GetVo>>queryList(@RequestBody @Valid ${entity}QueryVo query${entity}Vo){
+
+        //1、信息转换处理
+    ${entity}QueryDto query${entity}Dto= ${entity}Mapper.INSTANCE.queryVo2Dto(query${entity}Vo);
+
+        //2、查询处理
+        List<$!{entity}> viewDtoList=biz.queryList(query${entity}Dto);
+
+        if(CollUtil.isEmpty(viewDtoList)){
+        return RestResult.success(null);
+        }
+        List<$!{entity}GetVo> getVoList= $!{entity}Mapper.INSTANCE.entityList2VoList(viewDtoList);
+        return RestResult.success(getVoList);
+        }
+
+
+/**
+ * 查询$!{table.comment}详情
+ *
+ * @param id $!{table.comment}ID
+ * @return $!{table.comment}信息
+ */
+@GetMapping("/queryById/{id}")
+@Operation(summary = "根据$!{table.comment}ID查询$!{table.comment}详情")
+public RestResult<${entity}GetVo> queryById(@PathVariable String id){
+
+        //1、查询处理
+    ${entity} view${entity}Dto=biz.queryById(id);
+        if(view${entity}Dto==null){
+        return RestResult.success(null);
+        }
+
+    ${entity}GetVo get${entity}Vo= ${entity}Mapper.INSTANCE.entity2Vo(view${entity}Dto);
+        return RestResult.success(get${entity}Vo);
+        }
+
+        }
+#end

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.system.dao.MessageConsumptionDao">
+
+    <select id="queryMyMessageList"
+            resultType="com.cnatii.mom.common.system.dto.view.MessageConsumptionViewDto">
+        select
+            b.topic,
+            b.select_params,
+            b.content,
+            b.menu_name,
+            b.channel,
+            b.recipient,
+            b.msg_type,
+            b.second_title,
+            b.warning_type,
+            a.*
+        from system_message_consumption a
+        left join system_message b on b.id = a.message_id and b.del_flag = 0
+        ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

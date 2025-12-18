@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.WorkFileDao">
+
+
+    <select id="queryListByAnalysisId" resultType="com.cnatii.mom.product.entity.WorkFile">
+        select b.*
+        from product_model_analysis_process a, product_work_file b
+        where a.id = b.link_id and a.del_flag = 0 and b.file_node = 'process_analysis' and a.analysis_id = #{analysisId}
+    </select>
+</mapper>

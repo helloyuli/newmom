@@ -1,0 +1,133 @@
+package com.cnatii.mom.common.product.dto.add;
+
+import lombok.Data;
+import lombok.Builder;
+import lombok.experimental.Accessors;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.List;
+
+/**
+ * <p>
+ * 巡检管理主表DTO
+ * </p>
+ *
+ * @author lfh
+ * @since 2024-09-12
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Accessors(chain = true)
+@Builder
+public class InspectionAddDto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    /**
+     * 是否跳过自动填充数据（更新人，更新时间等）
+     */
+    private Boolean isAutoFill;
+    /**
+     * 是否自动填充数据（更新人，更新时间等）-特殊情况(无登录)
+     */
+    private Boolean isAutoFillSpecial;
+
+    /**
+     * 租户id
+     */
+    private String tenantId;
+
+    /**
+     * 巡检单号
+     */
+    private String inspectionNumber;
+
+    /**
+     * 班组id
+     */
+    private String lineId;
+
+    /**
+     * 检验类型(数据来源:数据字典)
+     */
+    private String inspectionTypeCode;
+
+    /**
+     * 款式主键
+     */
+    private String modelId;
+
+    /**
+     * 款号
+     */
+    private String modelCode;
+
+    /**
+     * 检验尺码
+     */
+    private String sizeName;
+
+    /**
+     * 结果裁定
+     */
+    private String resultRuling;
+
+    /**
+     * 检验结果
+     */
+    private String inspectionResults;
+
+    /**
+     * 改善建议
+     */
+    private String recommendation;
+
+    /**
+     * 备注
+     */
+    private String remark;
+
+    /**
+     * 排序
+     */
+    private Integer sort;
+
+    /**
+     * 创建人
+     */
+    private String creator;
+
+    /**
+     * 创建人名称
+     */
+    private String createName;
+
+    /**
+     * 修改人
+     */
+    private String updater;
+
+    /**
+     * 修改人名称
+     */
+    private String updateName;
+
+    /**
+     * 修改时间
+     */
+    private LocalDateTime updateTime;
+
+    /**
+     * 删除标识
+     */
+    private Boolean delFlag;
+
+    /**
+     * 巡检管理明细表VO
+     */
+    private List<InspectionDetailsAddDto> inspectionDetails;
+}

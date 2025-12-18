@@ -1,0 +1,132 @@
+package com.cnatii.mom.product.vo.output;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+/**
+ * <p>
+ * 双周计划明细表VO
+ * </p>
+ *
+ * @author hcy
+ * @since 2024-01-06
+ */
+@Data
+@Accessors(chain = true)
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Schema(description = "双周计划明细表VO")
+public class BiweeklyPlanItemGetVo implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    @Schema(description = "双周计划明细主键")
+    private String id;
+
+    @Schema(description = "租户号")
+    private String tenantId;
+
+    @Schema(description = "双周计划主键")
+    private String productBiweeklyPlanId;
+
+    @Schema(description = "车缝班组主键(产线主键)")
+    private String hangerLineId;
+
+    @Schema(description = "车缝班组code")
+    private String hangerLineCode;
+
+    @Schema(description = "车缝班组name")
+    private String hangerLineName;
+
+
+    @Schema(description = "部门班组ID")
+    private String deptId;
+
+
+    @Schema(description = "部门班组Name")
+    private String deptName;
+    @Schema(description = "款式主键")
+    private String modelId;
+
+    @Schema(description = "款式code")
+    private String modelCode;
+
+    @Schema(description = "货号")
+    private String articleNo;
+
+    @Schema(description = "颜色(货号颜色)")
+    private String colour;
+
+    @Schema(description = "顺序号")
+    private Integer serialNumber;
+
+    @Schema(description = "尺码")
+    private String measures;
+
+    @Schema(description = "计划总件数")
+    private Integer number;
+
+    @Schema(description = "计划时间")
+    private LocalDate plantTime;
+
+    @Schema(description = "模板配送时间(同模板配送状态)")
+    private LocalDate templateDeliveryTime;
+
+    @Schema(description = "实际配送时间(车间配送时间)")
+    private LocalDate realityDeliveryTime;
+
+    @Schema(description = "备注说明")
+    private String memo;
+
+    /**
+     * 备注选择
+     */
+    @Schema(description = "备注选择")
+    private String memoSelect;
+
+    @Schema(description = "备注选择中文")
+    private String memoSelectName;
+
+    @Schema(description = "印绣花回复")
+    private String yxhReply;
+    /**
+     * 配送状态(0-模板配送,1-车间配送,2-已配送)
+     */
+    @Schema(description = "配送状态(0-模板配送,1-车间配送,2-已配送)")
+    private Integer deliveryStatus;
+
+    @Schema(description = "配送状态(0-模板配送,1-车间配送,2-已配送)")
+    private String deliveryStatusName;
+    @Schema(description = "报工是否审核(0:未审核 1:已审核)")
+    private Boolean reportExamineStatus;
+
+    /**
+     * 产线合计数量
+     */
+    private Integer totalNumber;
+    private transient Object totalNumber_cellConfig;
+    /**
+     * 产线名称合并数据
+     */
+    private transient Object hangerLineName_cellConfig;
+
+    /**
+     * 款号合并数据
+     */
+    private transient Object modelCode_cellConfig;
+
+    /**
+     * 货号合并数据
+     */
+    private transient Object articleNo_cellConfig;
+
+}

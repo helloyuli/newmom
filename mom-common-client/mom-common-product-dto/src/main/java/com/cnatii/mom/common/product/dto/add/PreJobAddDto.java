@@ -1,0 +1,193 @@
+package com.cnatii.mom.common.product.dto.add;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.experimental.Accessors;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
+/**
+ * <p>
+ * 产前任务DTO
+ * </p>
+ *
+ * @author lfh
+ * @since 2024-10-16
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Accessors(chain = true)
+@Builder
+public class PreJobAddDto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    /**
+     * 是否跳过自动填充数据（更新人，更新时间等）
+     */
+    private Boolean isAutoFill;
+    /**
+     * 是否自动填充数据（更新人，更新时间等）-特殊情况(无登录)
+     */
+    private Boolean isAutoFillSpecial;
+
+    /**
+     * id
+     */
+    private String id;
+
+    /**
+     * 租户号
+     */
+    private String tenantId;
+
+    /**
+     * 产前计划主键
+     */
+    private String planId;
+
+    /**
+     * 任务单号
+     */
+    private String jobNo;
+
+    /**
+     * 款式主键
+     */
+    private String modelId;
+
+    /**
+     * 款号
+     */
+    private String modelCode;
+
+    /**
+     * 品类主键
+     */
+    private String styleClassifyId;
+
+    /**
+     * 品类-name
+     */
+    private String styleClassifyName;
+
+    /**
+     * 基础数据品牌-主键
+     */
+    private String brandId;
+
+    /**
+     * 品牌-name
+     */
+    private String brandName;
+
+    /**
+     * 季度-字典表详情-name
+     */
+    private String quarterDictionaryDetailName;
+
+    /**
+     * 季度-字典表详情-code
+     */
+    private String quarterDictionaryDetailCode;
+
+    /**
+     * 流程编码
+     */
+    private String processCode;
+
+    /**
+     * 流程名称
+     */
+    private String processName;
+
+    /**
+     * 计划完成时间
+     */
+    private LocalDate planFinishDate;
+
+    /**
+     * 状态(0-待开始,1-进行中,2-已完成)
+     */
+    private Integer status;
+
+    /**
+     * 货号
+     */
+    private String articleNo;
+
+    /**
+     * 颜色
+     */
+    private String color;
+
+    /**
+     * 阶段-字典表详情-code
+     */
+    private String stageDictionaryDetailCode;
+
+    /**
+     * 阶段-字典表详情-name
+     */
+    private String stageDictionaryDetailName;
+
+    /**
+     * 需求日期
+     */
+    private LocalDate requiredDate;
+
+    /**
+     * 任务类型(0:封样|1:产前样)
+     */
+    private Integer taskType;
+
+    /**
+     * 急单状态(0:正常|1:急单)
+     */
+    private Boolean urgentOrderStatus;
+
+    /**
+     * 确认状态(0:未确认|1:已确认)
+     */
+    private Boolean confirmStatus;
+
+    /**
+     * 流水号
+     */
+    private Integer serialNumber;
+
+    /**
+     * 创建人
+     */
+    private String creator;
+
+    /**
+     * 创建人名称
+     */
+    private String createName;
+
+    /**
+     * 修改人
+     */
+    private String updater;
+
+    /**
+     * 修改人名称
+     */
+    private String updateName;
+
+    /**
+     * 修改时间
+     */
+    private LocalDateTime updateTime;
+
+    /**
+     * 删除标识
+     */
+    private Boolean delFlag;
+
+}

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.wms.dao.PackingAreaDao">
+    <select id="queryFinishReportPage" resultType="com.cnatii.mom.common.wms.dto.view.PackingAreaViewDto">
+        SELECT
+            model_id,
+            model_code,
+            article_no,
+            po_num,
+            row_no,
+            SUM(packing_quantity) AS packing_quantity,
+            COUNT(1) AS total_case_num,
+            SUM(IF(out_status = 1, 1, 0)) AS outbound_case_num,
+            SUM(IF(stock_status = 2, 1, 0)) AS receipt_case_num,
+            SUM(IF(stock_status = 2, packing_quantity, 0)) AS receipt_quantity,
+            SUM(out_quantity) AS out_quantity
+        FROM wms_packing_area
+                 ${ew.getCustomSqlSegment}
+        GROUP BY
+            model_id,
+            model_code,
+            article_no,
+            po_num,
+            row_no
+    </select>
+</mapper>

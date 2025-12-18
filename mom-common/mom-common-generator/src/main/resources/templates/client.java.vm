@@ -1,0 +1,90 @@
+package ${package.Service};
+
+import com.cnatii.mom.common.$!{package.ModuleName}.client.fallback.${entity}ClientFallback;
+import com.github.pagehelper.PageInfo;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment} 服务类
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+#if(${kotlin})
+interface ${table.serviceName} : ${superServiceClass}<${entity}>
+#else
+@FeignClient(configuration = CustomErrorDecoder.class, value = "${clientValue}", configuration = CustomErrorDecoder.class, path = "/remote/${table.name}", contextId = "${entity}Client", fallback = ${entity}ClientFallback.class)
+public interface ${entity}Client {
+    ##
+    ##    /**
+    ##     * 新增$!{table.comment}信息
+    ##     *
+    ##     * @param add${entity}Dto 新增$!{table.comment}信息
+    ##     * @return 新增$!{table.comment}信息
+    ##     */
+    ##    @PostMapping("/create")
+    ##    Boolean add(@RequestBody ${entity}AddDto add${entity}Dto);
+    ##
+    ##    /**
+    ##     * 更新$!{table.comment}信息
+    ##     *
+    ##     * @param modify${entity}Dto 更新$!{table.comment}信息
+    ##     * @return 更新$!{table.comment}信息
+    ##     */
+    ##    @PutMapping("/update")
+    ##    Boolean update(@RequestBody ${entity}ModifyDto modify${entity}Dto);
+    ##
+    ##    /**
+    ##     * 删除$!{table.comment}信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 删除$!{table.comment}信息
+    ##     */
+    ##    @DeleteMapping("/delete/{id}")
+    ##    Boolean delete(@PathVariable Long id);
+    ##
+    ##
+    ##    /**
+    ##     * 根据$!{table.comment}ID查询$!{table.comment}信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 根据$!{table.comment}ID查询$!{table.comment}信息
+    ##     */
+    ##    @GetMapping("/queryById/{id}")
+    ##    ${entity}ViewDto queryById(@PathVariable Long id);
+    ##
+    ##    /**
+    ##     * 根据条件查询$!{table.comment} 信息
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment} 信息
+    ##     */
+    ##    @PostMapping("/queryByModel")
+    ##    ${entity}ViewDto queryByModel(@RequestBody ${entity}QueryDto query${entity}Dto);
+    ##
+    ##    /**
+    ##     * 查询$!{table.comment}列表（不分页）
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @PostMapping("/queryList")
+    ##    List<${entity}ViewDto> queryList(@RequestBody ${entity}QueryDto query${entity}Dto);
+    ##
+    ##
+    ##    /**
+    ##     * 分页查询$!{table.comment}列表
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @PostMapping("/page")
+    ##    PageInfo<${entity}ViewDto> queryPage(@RequestBody ${entity}QueryDto query${entity}Dto);
+
+}
+#end

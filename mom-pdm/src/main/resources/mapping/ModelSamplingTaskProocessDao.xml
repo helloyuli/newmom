@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.pdm.dao.ModelSamplingTaskProocessDao">
+
+
+    <select id="queryMySamplingTaskPage" resultType="com.cnatii.mom.pdm.entity.ModelSamplingTaskProocess" parameterType="com.cnatii.mom.common.pdm.dto.query.ModelSamplingTaskProocessQueryDto">
+        SELECT
+        p.*
+        FROM pdm_model_sampling_task_proocess p
+        LEFT JOIN pdm_model_sampling_task t ON  p.sampleing_task_id = t.id
+        <where>
+            t.del_flag = 0
+            and p.del_flag = 0
+            AND p.open_flag =1
+            <if test="neModelTaskFlag != null and neModelTaskFlag != ''">
+                AND p.model_task_flag != #{neModelTaskFlag}
+            </if>
+            <if test="modelTaskFlag != null and modelTaskFlag != ''">
+                AND p.model_task_flag = #{modelTaskFlag}
+            </if>
+            <if test="neSamplingStatus != null and neSamplingStatus != ''">
+                AND t.sampling_status != #{neSamplingStatus}
+            </if>
+            <if test="isNotBankCurrentProcessNode != null">
+                AND t.current_process_node != ''
+            </if>
+            <if test="modelIdList != null and modelIdList.size() > 0">
+                AND t.model_id IN
+                <foreach collection="modelIdList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="likeDefaultResponsibilityPersonId != null and likeDefaultResponsibilityPersonId != ''">
+                AND t.default_responsibility_person_id like CONCAT('%', #{likeDefaultResponsibilityPersonId}, '%')
+            </if>
+            <if test="likeDefaultResponsibilityPersonId != null and likeDefaultResponsibilityPersonId != ''">
+                AND p.default_responsibility_person_id like CONCAT('%', #{likeDefaultResponsibilityPersonId}, '%')
+            </if>
+            and t.current_process_node like CONCAT('%', p.data_process_config_id, '%')
+        </where>
+        ORDER BY t.create_time ASC
+    </select>
+
+    <select id="queryTaskAndProocessPage" resultType="com.cnatii.mom.pdm.entity.ModelSamplingTaskProocess">
+        SELECT
+            a.*
+        FROM pdm_model_sampling_task_proocess a
+                 LEFT JOIN pdm_model_sampling_task b ON  a.sampleing_task_id = b.id
+            ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="queryTaskLeftProcessList" resultType="com.cnatii.mom.common.pdm.dto.view.ModelSamplingTaskProocessViewDto">
+        SELECT
+            a.*,
+            b.quarter_dictionary_detail_code,
+            b.stage_dictionary_detail_code
+        FROM pdm_model_sampling_task_proocess a
+                 LEFT JOIN pdm_model_sampling_task b ON  a.sampleing_task_id = b.id
+            ${ew.getCustomSqlSegment}
+    </select>
+
+
+    <select id="queryTaskAndOrderGroupPage" resultType="com.cnatii.mom.common.pdm.dto.view.ModelSamplingTaskProocessViewDto">
+        SELECT a.*,
+               c.id as develop_order_group_id,
+               c.article_no,
+               c.color_name,
+               c.kitting_status as develop_order_kitting_status
+        FROM pdm_model_sampling_task_proocess a
+                 INNER JOIN pdm_model_develop_order_group  c ON a.sampleing_task_id = c.sampleing_task_id
+            ${ew.getCustomSqlSegment}
+    </select>
+
+    <select id="queryArticleNoTaskAndProcessPage" resultType="com.cnatii.mom.common.pdm.dto.view.ModelSamplingTaskProocessViewDto">
+        SELECT
+            a.*,
+            c.id as develop_order_group_id,
+            c.article_no,
+            c.color_name,
+            c.kitting_status as develop_order_kitting_status
+        FROM pdm_model_sampling_task_proocess a
+            INNER JOIN pdm_model_develop_order_group c ON a.sampleing_task_id = c.sampleing_task_id
+                 LEFT JOIN pdm_model_sampling_task b ON  a.sampleing_task_id = b.id
+            ${ew.getCustomSqlSegment}
+    </select>
+
+</mapper>

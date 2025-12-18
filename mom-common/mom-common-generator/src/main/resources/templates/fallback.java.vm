@@ -1,0 +1,104 @@
+package ${package.Service};
+
+import com.cnatii.mom.common.$!{package.ModuleName}.client.$!{entity}Client;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.add.$!{entity}AddDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.modify.$!{entity}ModifyDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.query.$!{entity}QueryDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.view.$!{entity}ViewDto;
+import com.github.pagehelper.PageInfo;
+import org.springframework.stereotype.Component;
+
+
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment}
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Component
+public class ${entity}ClientFallback implements ${entity}Client {
+
+    ##    /**
+    ##     * 新增$!{table.comment}信息
+    ##     *
+    ##     * @param add${entity}Dto 新增$!{table.comment}信息
+    ##     * @return 新增$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean add(${entity}AddDto add${entity}Dto) {
+    ##        throw new RuntimeException();
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 更新$!{table.comment}信息
+    ##     *
+    ##     * @param modify${entity}Dto 更新$!{table.comment}信息
+    ##     * @return 更新$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean update(${entity}ModifyDto modify${entity}Dto) {
+    ##        throw new RuntimeException();
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 删除$!{table.comment}信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 删除$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public Boolean delete(Long id){
+    ##        throw new RuntimeException();
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 根据$!{table.comment}ID查询审核单信息
+    ##     *
+    ##     * @param id $!{table.comment}ID
+    ##     * @return 根据$!{table.comment}ID查询$!{table.comment}信息
+    ##     */
+    ##    @Override
+    ##    public ${entity}ViewDto queryById(Long id) {
+    ##        throw new RuntimeException();
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 根据条件查询$!{table.comment} 信息
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment} 信息
+    ##     */
+    ##    @Override
+    ##    public ${entity}ViewDto queryByModel(${entity}QueryDto query${entity}Dto){throw new RuntimeException();}
+    ##
+    ##    /**
+    ##     * 查询$!{table.comment}列表（不分页）
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @Override
+    ##    public List<${entity}ViewDto> queryList(${entity}QueryDto query${entity}Dto) {
+    ##        throw new RuntimeException();
+    ##    }
+    ##
+    ##
+    ##    /**
+    ##     * 分页查询$!{table.comment}列表
+    ##     *
+    ##     * @param query${entity}Dto 查询$!{table.comment}dto
+    ##     * @return $!{table.comment}列表
+    ##     */
+    ##    @Override
+    ##    public PageInfo<${entity}ViewDto> queryPage(${entity}QueryDto query${entity}Dto) {
+    ##        throw new RuntimeException();
+    ##    }
+}

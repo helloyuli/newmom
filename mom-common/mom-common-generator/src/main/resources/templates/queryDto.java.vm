@@ -1,0 +1,167 @@
+package ${package.Entity}.dto.query;
+
+#if(${swagger2})
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+#end
+#if(${entityLombokModel})
+import lombok.Data;
+import lombok.Builder;
+#if(${chainModel})
+import lombok.experimental.Accessors;
+#end
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+#end
+import com.cnatii.mom.common.entity.dto.CommonQueryDto;
+import java.time.LocalDateTime;
+import java.io.Serializable;
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * <p>
+ * $!{table.comment}DTO
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+#if(${entityLombokModel})
+@Data
+#if(${chainModel})
+@Accessors(chain = true)
+#end
+@Builder
+#end
+#if(${swagger2})
+@ApiModel(value="${entity}对象", description="$!{table.comment}")
+#end
+public class ${entity}QueryDto extends CommonQueryDto implements Serializable {
+
+#if(${entitySerialVersionUID})
+    private static final long serialVersionUID=1L;
+#end
+
+    /**
+     * 页码
+     */
+    private Integer index;
+
+    /**
+     * 每页大小
+     */
+    private Integer size;
+
+## ----------  BEGIN 字段循环遍历  ----------
+#foreach($field in ${table.fields})
+#if(${field.keyFlag})
+    #set($keyPropertyName=${field.propertyName})
+#end
+#if("$!field.comment" != "" && ${field.propertyName} != "createTime" &&  ${field.propertyName} != "modifiedTime")
+
+    /**
+     * ${field.comment}
+     */
+#if(${swagger2})
+    @Schema(description = "${field.comment}")
+#end
+#end
+#if(${field.keyFlag})
+## 主键
+    private ${field.propertyType} ${field.propertyName};
+
+    /**
+     * ${field.comment}列表
+     */
+    private List<${field.propertyType}> ${field.propertyName}List;
+## 普通字段
+#elseif(${field.fill})
+## -----   存在字段填充设置   -----
+#if(${field.convert})
+@TableField(value = "${field.annotationColumnName}", fill = FieldFill.${field.fill})
+#end
+#elseif(${field.convert})
+    #if( ${field.propertyName} != "createTime" &&  ${field.propertyName} != "modifiedTime")
+    #if (${field.propertyType} == "String")
+    private ${field.propertyType} ${field.propertyName};
+#*    /**
+    * 精准匹配
+    */
+    private ${field.propertyType}  eq${field.capitalName};*#
+    #else
+    private ${field.propertyType} ${field.propertyName};
+    #end
+##    private ${field.propertyType} ${field.propertyName};
+    #end
+#end
+## 乐观锁注解
+#if(${versionFieldName}==${field.name})
+@Version
+    private ${field.propertyType} ${field.propertyName};
+#end
+## 逻辑删除注解
+#if(${logicDeleteFieldName}==${field.name})
+@TableLogic
+    private ${field.propertyType} ${field.propertyName};
+#end
+#end
+## ----------  END 字段循环遍历  ----------
+
+    /**
+     * 创建时间起
+     */
+    private LocalDateTime startCreateTime;
+
+    /**
+     * 创建时间止
+     */
+    private LocalDateTime endCreateTime;
+
+#if(!${entityLombokModel})
+    #foreach($field in ${table.fields})
+    #if(${field.propertyType.equals("boolean")})
+    #set($getprefix="is")
+    #else
+    #set($getprefix="get")
+    #end
+    public ${field.propertyType} ${getprefix}${field.capitalName}() {
+        return ${field.propertyName};
+    }
+    #if(${chainModel})
+    public ${entity} set${field.capitalName}(${field.propertyType} ${field.propertyName}) {
+    #else
+    public void set${field.capitalName}(${field.propertyType} ${field.propertyName}) {
+    #end
+        this.${field.propertyName} = ${field.propertyName};
+    #if(${chainModel})
+        return this;
+    #end
+    }
+    #end
+    ## --foreach end---
+#end
+## --end of #if(!${entityLombokModel})--
+#if(${entityColumnConstant})
+    #foreach($field in ${table.fields})
+    public static final String ${field.name.toUpperCase()} = "${field.name}";
+
+    #end
+#end
+#if(!${entityLombokModel})
+@Override
+public String toString() {
+    return "${entity}{" +
+    #foreach($field in ${table.fields})
+        #if($!{foreach.index}==0)
+        "${field.propertyName}=" + ${field.propertyName} +
+        #else
+        ", ${field.propertyName}=" + ${field.propertyName} +
+        #end
+    #end
+    "}";
+}
+#end
+}

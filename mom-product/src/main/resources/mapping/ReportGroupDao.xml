@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ReportGroupDao">
+
+    <sql id="selectParam">
+        model_code
+        as modelCode,
+        article_no as  articleNo,
+        style_classify_name as  styleClassifyName,
+        colour_details  as colourDetails,
+        workshop_id as  workshopId,
+        workshop_name as  workshopName,
+        process_lib_id as  processLibId,
+        process_lib_code as  processLibCode,
+        process_lib_name  as processLibName,
+        product_line_id  as productLineId,
+        user_id  as userId,
+        user_name  as userName,
+        print_next_id as printNextId,
+        audit_status as status,
+        sum(report_count) as  reportCount,
+        sum(audit_count) as  auditCount,
+        max(report_date) as  reportDate,
+        max(audit_time) as  auditTime,
+        max(audit_name)  as auditName,
+        max(create_name) as  createName,
+        max(create_time)  as createTime,
+        max(update_name)  as updateName,
+        max(update_time)  as updateTime
+    </sql>
+
+    <sql id="where">
+        <where>
+            <if test="modelCode != null">
+                model_code = #{modelCode}
+            </if>
+            <if test="articleNo != null">
+                and article_no = #{articleNo}
+            </if>
+            <if test="colourDetails != null">
+                and colour_details = #{colourDetails}
+            </if>
+            <if test="workshopIdList!=null and workshopIdList.size>0">
+                and workshop_id in
+                <foreach collection="workshopIdList" open="(" close=")" separator="," item="stuid">
+                    #{stuid}
+                </foreach>
+            </if>
+            <if test="processLibCode != null">
+                and process_lib_code = #{processLibCode}
+            </if>
+            <if test="processLibName != null">
+                and process_lib_name = #{processLibName}
+            </if>
+            <if test="productLineId != null">
+                and product_line_id = #{productLineId}
+            </if>
+            <if test="userId != null">
+                and user_id = #{userId}
+            </if>
+            <if test="reportDate != null">
+                and report_date = #{reportDate}
+            </if>
+            <if test="status != null">
+                and audit_status = #{status}
+            </if>
+            <if test="printNextId != null">
+                and print_next_id = #{printNextId}
+            </if>
+        </where>
+    </sql>
+
+    <sql id="group">
+        GROUP BY
+		model_code,
+		style_classify_name,
+		article_no,
+		colour_details,
+        workshop_id,
+		workshop_name,
+        process_lib_id,
+		process_lib_code,
+		process_lib_name,
+		product_line_id,
+        user_id,
+		user_name,
+        audit_status,
+		print_next_id
+    </sql>
+
+    <select id="queryReportAuditCount" resultType="java.lang.Integer">
+        select sum(count)
+        from
+        (SELECT
+        count(1) AS count
+        FROM
+        product_report_record_crop
+        <include refid="where"></include>
+        <include refid="group"></include>
+        ) mergeData
+    </select>
+
+    <!--    要求将报工汇总拆分，在这里两个表的数据组合起来,展现顺序号,审核 -->
+    <select id="queryReportAudit" resultType="com.cnatii.mom.common.product.dto.view.ReportGroupViewDto">
+        SELECT
+        <include refid="selectParam"></include>
+        FROM
+        product_report_record_crop
+        <include refid="where"></include>
+        <include refid="group"></include>
+        ORDER BY printNextId ASC LIMIT #{startIndex}, #{endIndex}
+    </select>
+</mapper>

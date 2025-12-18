@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.crop.dao.SupermarketDetailDao">
+
+    <!-- 组合自定义查询出入库明细 -->
+    <select id="selectListComb" resultType="com.cnatii.mom.common.crop.dto.view.CropSupermarketDetailViewDto"
+            parameterType="com.cnatii.mom.common.crop.dto.query.CropSupermarketDetailQueryDto">
+        SELECT
+        d.id id, d.tenant_id tenantId, d.in_out_type inOutType, IF(d.in_out_type = 0, '出库','入库') inOutTypeName,
+        d.number number, d.creator creator, d.create_name createName, d.create_time createTime, d.updater updater,
+        d.update_name updateName, d.update_time updateTime, s.id supermarketId, s.car_id carId, s.car_code carCode,
+        s.car_type carType, s.reg_id regId, s.reg_name regName, s.location_id locationId, s.location_name locationName,
+        s.dept_id deptId, s.dept_name deptName, s.dept_code deptCode, s.whole_code wholeCode, s.whole_name wholeName,
+        s.model_part_id modelPartId, s.model_part_code modelPartCode, s.instruct_form_print_max_id instructFormPrintMaxId,
+        s.model_part_name modelPartName, s.instruct_form_print_id instructFormPrintId, s.model_id modelId, s.model_code modelCode,
+        s.article_no articleNo, s.measures measures, s.color color, s.crop_times cropTimes, s.part_code partCode,
+        s.material_code materialCode, s.material_name materialName, s.style_classify_name styleClassifyName, s.bed_number bedNumber,
+        s.next_id nextId, s.package_number packageNumber, s.pieces_copy piecesCopy, s.pg_number pgNumber, s.sort sort,s.style_classify_name styleClassifyName,s.`code` `code`
+        FROM crop_supermarket_detail d
+        LEFT JOIN crop_supermarket s ON d.supermarket_id = s.id
+        <where>
+            d.del_flag = 0
+            <if test="id != null and id != ''">
+                AND d.id = #{id}
+            </if>
+            <if test="tenantId != null and tenantId != ''">
+                AND d.tenant_id = #{tenantId}
+            </if>
+            <if test="inOutType != null">
+                AND d.in_out_type = #{inOutType}
+            </if>
+            <if test="regId != null and regId != ''">
+                AND s.reg_id = #{regId}
+            </if>
+            <if test="regName != null and regName != ''">
+--                 AND s.reg_name like CONCAT('%', #{regName}, '%')
+                AND s.reg_name  = #{regName}
+            </if>
+            <if test="locationId != null and locationId != ''">
+                AND s.location_id = #{locationId}
+            </if>
+            <if test="locationName != null and locationName != ''">
+                AND s.location_name like CONCAT('%', #{locationName}, '%')
+            </if>
+            <if test="modelPartId != null and modelPartId != ''">
+                AND s.model_part_id = #{modelPartId}
+            </if>
+            <if test="modelPartCode != null and modelPartCode != ''">
+--                 AND s.model_part_code like CONCAT('%', #{modelPartCode}, '%')
+                AND s.model_part_code = #{modelPartCode}
+            </if>
+            <if test="modelPartName != null and modelPartName != ''">
+                AND s.model_part_name like CONCAT('%', #{modelPartName}, '%')
+            </if>
+            <if test="modelId != null and modelId != ''">
+                AND s.model_id = #{modelId}
+            </if>
+            <if test="modelCode != null and modelCode != ''">
+                AND s.model_code like CONCAT('%', #{modelCode}, '%')
+            </if>
+            <if test="articleNo != null and articleNo != ''">
+                AND s.article_no like CONCAT('%', #{articleNo}, '%')
+            </if>
+            <if test="partCode != null and partCode != ''">
+--                 AND s.part_code like CONCAT('%', #{partCode}, '%')
+                AND s.part_code = #{partCode}
+            </if>
+            <if test="materialCode != null and materialCode != ''">
+                AND s.material_code like CONCAT('%', #{materialCode}, '%')
+            </if>
+            <if test="materialName != null and materialName != ''">
+                AND s.material_name like CONCAT('%', #{materialName}, '%')
+            </if>
+            <if test="styleClassifyName != null and styleClassifyName != ''">
+--                 AND s.style_classify_name like CONCAT('%', #{styleClassifyName}, '%')
+                AND s.style_classify_name = #{styleClassifyName}
+            </if>
+            <if test="startCreateTime != null">
+                AND d.create_time <![CDATA[>=]]> #{startCreateTime}
+            </if>
+            <if test="endCreateTime != null">
+                AND d.create_time <![CDATA[<=]]> #{endCreateTime}
+            </if>
+            <if test="nextId != null and nextId != ''">
+                AND s.next_id = #{nextId}
+            </if>
+            <if test="composeQuery != null and composeQuery != ''">
+                AND
+                (
+                    s.model_part_code like CONCAT('%', #{composeQuery}, '%')
+                    or s.model_part_name like CONCAT('%', #{composeQuery}, '%')
+                    or s.material_name like CONCAT('%', #{composeQuery}, '%')
+                    or s.model_code like CONCAT('%', #{composeQuery}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY d.create_time DESC
+    </select>
+</mapper>

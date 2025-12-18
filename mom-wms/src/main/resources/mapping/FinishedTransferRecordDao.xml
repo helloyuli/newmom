@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.wms.dao.FinishedTransferRecordDao">
+
+
+    <select id="queryRecordList" resultType="com.cnatii.mom.wms.vo.output.PackingAreaReportGetVo">
+        SELECT
+            model_id,
+            model_code,
+            article_no,
+            po_num,
+            row_no,
+            sum(quantity) AS total_piece_num,
+            COUNT(*) AS total_case_num
+        FROM wms_finished_transfer_record
+        ${ew.getCustomSqlSegment}
+        group by
+            model_id,
+            model_code,
+            article_no,
+            po_num,
+            row_no
+    </select>
+
+</mapper>

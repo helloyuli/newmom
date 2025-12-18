@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.crop.dao.DispatchDao">
+
+    <select id="queryListSummary" resultType="com.cnatii.mom.crop.vo.output.DispatchListSummaryVo">
+        SELECT SUM(number)          AS numberSum,
+               SUM(delivery_number) AS deliveryNumberSum,
+               SUM(receive_number)  AS receiveNumberSum
+        FROM crop_dispatch
+            ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

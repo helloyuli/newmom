@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.wms.dao.FabricPickingDao">
+    <select id="queryFabricPickingPageCustomized" resultType="com.cnatii.mom.common.wms.dto.view.FabricPickingViewDto">
+        SELECT
+            s1.model_id,
+            s1.model_code,
+            s1.article_no,
+            s2.material_code,
+            s2.material_name,
+            s1.color,
+            s1.part_code,
+            SUM( s1.app_number ) AS app_number,
+            MAX( s1.create_time ) AS create_time
+--             GROUP_CONCAT( DISTINCT s1.id SEPARATOR ',' ) AS id
+        FROM
+            mom_wms.wms_fabric_picking s1
+                LEFT JOIN mom_wms.wms_fabric_picking_detail s2 ON s1.id = s2.fabric_picking_id
+            ${ew.getCustomSqlSegment}
+        GROUP BY
+            s1.model_id,
+            s1.model_code,
+            s1.article_no,
+            s2.material_code,
+            s2.material_name,
+            s1.color,
+            s1.part_code
+        ORDER BY
+            s1.model_code,
+            s1.part_code,
+            s1.article_no
+    </select>
+</mapper>

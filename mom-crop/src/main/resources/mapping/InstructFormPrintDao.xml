@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.crop.dao.InstructFormPrintDao">
+
+
+    <!--批量更新打印次数 -->
+    <update id="updateBatchById" parameterType="java.util.List">
+        UPDATE crop_instruct_form_print
+        set
+        print_number =
+        <foreach collection="list" item="item" index="index" separator=" " open="case" close="end">
+            when id = #{item.id} then #{item.printNumber}
+        </foreach>
+        where
+        id
+        in
+        <foreach collection="list" index="index" item="item" separator="," open="(" close=")">
+            #{item.id}
+        </foreach>
+    </update>
+
+</mapper>

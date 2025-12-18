@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ModelColourGroupDao">
+    <select id="queryModelColourGroupByModelId" resultType="com.cnatii.mom.common.product.dto.view.ModelColourGroupViewDto" parameterType="com.cnatii.mom.common.product.dto.query.ModelColourGroupQueryDto">
+        SELECT c.*
+        FROM mom_product.product_model_colour_group c
+        LEFT JOIN mom_product.product_model m ON c.model_id = m.id
+        <where>
+            c.del_flag = 0
+            and m.del_flag = 0
+            <if test="noStageDictionaryDetailCode != null and noStageDictionaryDetailCode.size() > 0">
+                AND m.stage_dictionary_detail_code not in
+                <foreach collection="noStageDictionaryDetailCode"  item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+            <if test="modelIdList != null and modelIdList.size() > 0">
+                AND m.id IN
+                <foreach collection="modelIdList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+        </where>
+        ORDER BY c.create_time DESC
+    </select>
+</mapper>

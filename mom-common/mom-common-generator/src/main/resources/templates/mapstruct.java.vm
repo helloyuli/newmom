@@ -1,0 +1,136 @@
+package ${package.Entity};
+
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.add.$!{entity}AddDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.modify.$!{entity}ModifyDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.query.$!{entity}QueryDto;
+import com.cnatii.mom.common.$!{package.ModuleName}.dto.view.$!{entity}ViewDto;
+import com.cnatii.mom.$!{package.ModuleName}.entity.$!{entity};
+import com.cnatii.mom.$!{package.ModuleName}.vo.input.$!{entity}PostVo;
+import com.cnatii.mom.$!{package.ModuleName}.vo.input.$!{entity}PutVo;
+import com.cnatii.mom.$!{package.ModuleName}.vo.output.$!{entity}GetVo;
+import com.cnatii.mom.$!{package.ModuleName}.vo.query.$!{entity}QueryVo;
+import com.github.pagehelper.PageInfo;
+import org.mapstruct.Mapper;
+import org.mapstruct.factory.Mappers;
+
+import java.util.List;
+
+
+/**
+ * <p>
+ * $!{table.comment} 转换器
+ * </p>
+ *
+ * @author ${author}
+ * @since ${date}
+ */
+@Mapper(builder = @org.mapstruct.Builder(disableBuilder = true))
+public interface ${entity}Mapper {
+
+
+        ${entity}Mapper INSTANCE = Mappers.getMapper(${entity}Mapper.class);
+
+    /**
+     * postVo转换dto
+     *
+     * @param source 来源
+     * @return {@link ${entity}AddDto }
+     */
+        ${entity}AddDto postVo2Dto(${entity}PostVo source);
+
+    /**
+     * addDto转换实体
+     *
+     * @param source 来源
+     * @return {@link ${entity} }
+     */
+        ${entity} addDto2Entity(${entity}AddDto source);
+
+    /**
+     * addDto列表转换实体
+     *
+     * @param source 来源
+     * @return {@link List }<{@link ${entity} }>
+     */
+    List<${entity}> addDtoList2Entity(List<${entity}AddDto> source);
+
+    /**
+     * putVo转换dto
+     *
+     * @param source 来源
+     * @return {@link ${entity}ModifyDto }
+     */
+        ${entity}ModifyDto putVo2Dto(${entity}PutVo source);
+
+    /**
+     * modifyDto转换实体
+     *
+     * @param source 来源
+     * @return {@link ${entity} }
+     */
+        ${entity} modifyDto2Entity(${entity}ModifyDto source);
+
+    /**
+     * queryVo转换dto
+     *
+     * @param source 来源
+     * @return {@link ${entity}QueryDto }
+     */
+        ${entity}QueryDto queryVo2Dto(${entity}QueryVo source);
+
+    /**
+     * 实体转换视图dto
+     *
+     * @param source 来源
+     * @return {@link ${entity}ViewDto }
+     */
+        ${entity}ViewDto entity2ViewDto(${entity} source);
+
+    /**
+     * 实体列表转换viewDto列表
+     *
+     * @param source 来源
+     * @return {@link List }<{@link ${entity}ViewDto }>
+     */
+    List<${entity}ViewDto> entityList2ViewDtoList(List<${entity}> source);
+
+    /**
+     * 实体转换vo
+     *
+     * @param source 来源
+     * @return {@link ${entity}GetVo }
+     */
+        ${entity}GetVo entity2Vo(${entity} source);
+
+    /**
+     * 实体列表转换vo列表
+     *
+     * @param source 来源
+     * @return {@link List }<{@link ${entity}GetVo }>
+     */
+    List<${entity}GetVo> entityList2VoList(List<${entity}> source);
+
+    /**
+     * viewDto转vo
+     *
+     * @param source 来源
+     * @return {@link ${entity}GetVo }
+     */
+        ${entity}GetVo viewDto2Vo(${entity}ViewDto source);
+
+    /**
+     * viewDto列表转vo列表
+     *
+     * @param source 来源
+     * @return {@link List }<{@link ${entity}GetVo }>
+     */
+    List<${entity}GetVo> viewDtoList2Vo(List<${entity}ViewDto> source);
+
+    /**
+     * 实体page转viewPage
+     *
+     * @param source 来源
+     * @return {@link PageInfo }<{@link ${entity}ViewDto }>
+     */
+    PageInfo<${entity}ViewDto> entityPage2ViewPage(PageInfo<${entity}> source);
+}

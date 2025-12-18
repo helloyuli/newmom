@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ReportRecordCropDao">
+
+    <select id="queryYieldOutPutPage" resultType="com.cnatii.mom.product.vo.output.ReportYieldGetVo">
+            SELECT  model_id,
+                    workshop_code,
+                    workshop_name,
+                    Group_concat(DISTINCT print_next_id SEPARATOR ',') AS print_next_id
+            from product_report_record_crop
+                     ${ew.getCustomSqlSegment}
+                 group by
+                     model_id,
+                     workshop_code,
+                     workshop_name
+
+    </select>
+
+
+</mapper>

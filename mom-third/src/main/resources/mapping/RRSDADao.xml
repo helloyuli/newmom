@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.third.dao.RRSDADao">
+
+
+    <select id="getPersonByUser" resultType="com.cnatii.mom.common.third.dto.wage.ThirdUserSyncDto">
+        SELECT REPLACE(GH, ' ', '')   AS workNo,
+               REPLACE(xm, ' ', '')   as name,
+               REPLACE(KQKH, ' ', '') as presentNum,
+               REPLACE(LXDH, ' ', '') as phone,
+               REPLACE(b.DM , ' ', '')AS deptCode,
+               REPLACE(b.MC , ' ', '')AS deptName,
+               CASE WHEN ISNULL(BZLBID, 0) = 0 THEN 0 ELSE 1 END AS status,
+               a.LastUpdate,
+
+               REPLACE(XBNAME, ' ', '')   AS sex,
+               CSRQ   AS birthDate,
+               BZRQ   AS leavingDate,
+               REPLACE(BZLBID, ' ', '')   AS leavingType,
+               REPLACE(HFNAME, ' ', '')   AS maritalStatus,
+               REPLACE(DTNAME, ' ', '')   AS politicalStatus,
+               REPLACE(SFZH, ' ', '')   AS idNumber,
+               REPLACE(LXDH, ' ', '')   AS contactNumber,
+               REPLACE(JGNAME, ' ', '')   AS nativePlace,
+               REPLACE(MZNAME, ' ', '')   AS nation,
+               REPLACE(JTZZ, ' ', '')   AS homeAddress,
+               REPLACE(BYYX, ' ', '')   AS graduationSchool,
+               REPLACE(ZY, ' ', '')   AS major,
+               REPLACE(XLNAME, ' ', '')   AS education,
+               BYSJ   AS graduationDate,
+               RCRQ   AS entryDate,
+               REPLACE(BMALLNAME, ' ', '')   AS allDeptPath,
+               REPLACE(ZLNAME, ' ', '')   AS jobType,
+               REPLACE(ZCNAME, ' ', '')   AS jobTitle,
+               REPLACE(SSLBNAME, ' ', '')   AS dormitoryType,
+               SSRQ   AS checkOutDate,
+               LDHTSRQ  AS laborContractStartDate,
+               LDHTERQ  AS laborContractEndDate,
+               SBRQ   AS socialSecurityDate,
+               REPLACE(ZWNAME, ' ', '')   AS positionName,
+               REPLACE(ZCNAME, ' ', '')   AS highestEducation
+        FROM  Jzgz.rRSDA a
+                  left join Jzgz.rBMDA b  on a.bmid=b.ROWID
+        WHERE  a.LastUpdate>DATEADD(Day,-#{dayNum},GETDATE())
+        order by a.LastUpdate
+    </select>
+</mapper>

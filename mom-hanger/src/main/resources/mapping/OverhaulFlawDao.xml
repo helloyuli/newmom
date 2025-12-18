@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.hanger.dao.OverhaulFlawDao">
+
+
+    <select id="getOverhaulFlawByLineIdAndCreateTime" resultType="com.cnatii.mom.common.hanger.dto.view.OverhaulFlawViewDto">
+        SELECT
+        line_id,
+        model_code,
+        process_lib_id,
+        process_lib_code,
+        process_lib_name,
+        COUNT(*) as size
+        FROM
+        hanger_overhaul_flaw
+        WHERE del_flag = 0
+        <if test="startCreateTime != null">
+            AND create_time <![CDATA[ >= ]]> #{startCreateTime}
+        </if>
+        <if test="endCreateTime != null">
+            AND create_time <![CDATA[ <= ]]> #{endCreateTime}
+        </if>
+        <if test="lineIdList != null and lineIdList.size() > 0">
+            AND line_id IN
+            <foreach collection="lineIdList"  item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        GROUP BY
+        line_id,
+        model_code,
+        process_lib_id,
+        process_lib_code,
+        process_lib_name
+    </select>
+
+
+
+
+</mapper>

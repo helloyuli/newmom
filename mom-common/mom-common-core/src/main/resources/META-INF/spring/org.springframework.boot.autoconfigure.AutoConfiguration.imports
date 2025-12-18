@@ -1,0 +1,5 @@
+com.cnatii.mom.common.core.utils.SpringUtils
+com.cnatii.mom.common.core.config.ApplicationConfig
+com.cnatii.mom.common.core.config.ValidatorConfig
+com.cnatii.mom.common.core.config.AsyncConfig
+#com.anta.ums.client.spring.UmsConfiguration

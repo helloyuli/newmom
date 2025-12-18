@@ -1,0 +1,45 @@
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.cnatii</groupId>
+        <artifactId>mom</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <artifactId>mom-common-client</artifactId>
+    <packaging>pom</packaging>
+
+    <properties>
+        <client-revision>1.0</client-revision>
+    </properties>
+
+    <name>mom-common-client</name>
+    <modules>
+        <module>mom-common-lower-code-client</module>
+        <module>mom-common-lower-code-dto</module>
+        <module>mom-common-data-client</module>
+        <module>mom-common-data-dto</module>
+        <module>mom-common-system-client</module>
+        <module>mom-common-system-dto</module>
+        <module>mom-common-account-client</module>
+        <module>mom-common-account-dto</module>
+        <module>mom-common-product-client</module>
+        <module>mom-common-product-dto</module>
+        <module>mom-common-third-client</module>
+        <module>mom-common-third-dto</module>
+        <module>mom-common-crop-client</module>
+        <module>mom-common-crop-dto</module>
+		<module>mom-common-wms-client</module>
+        <module>mom-common-wms-dto</module>
+        <module>mom-common-hanger-client</module>
+        <module>mom-common-hanger-dto</module>
+        <module>mom-common-report-client</module>
+        <module>mom-common-report-dto</module>
+        <module>mom-common-resource-client</module>
+        <module>mom-common-resource-dto</module>
+        <module>mom-common-pdm-client</module>
+        <module>mom-common-pdm-dto</module>
+    </modules>
+
+</project>

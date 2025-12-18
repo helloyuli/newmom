@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ModelAnalysisProcessDao">
+
+    <select id="querySimpleList"
+            resultType="com.cnatii.mom.common.product.dto.view.ModelAnalysisProcessViewDto">
+        select a.*
+        from mom_product.product_model_analysis_process a
+                 left join mom_product.product_model_analysis b on a.analysis_id = b.id and b.del_flag = 0
+            ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

@@ -1,0 +1,205 @@
+package com.cnatii.mom.common.product.dto.view;
+
+import lombok.Builder;
+import lombok.Data;
+import lombok.experimental.Accessors;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * <p>
+ * 产前样技术DTO
+ * </p>
+ *
+ * @author lfh
+ * @since 2025-10-14
+ */
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Accessors(chain = true)
+@Builder
+public class PreProductionSampleViewDto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 主键
+     */
+    private String id;
+
+    /**
+     * 租户号
+     */
+    private String tenantId;
+
+    /**
+     * 产前任务主键
+     */
+    private String preJobId;
+
+    /**
+     * 款式主键
+     */
+    private String modelId;
+
+    /**
+     * 货号
+     */
+    private String articleNo;
+
+    /**
+     * 任务状态(0:待分配|1:已分配|2:已完成)
+     */
+    private Integer taskStatus;
+
+    /**
+     * 任务状态(0:待分配|1:已分配|2:已完成)
+     */
+    private String taskStatusName;
+
+    /**
+     * 节点(0:制版|1:唛架)
+     */
+    private Integer tsakNode;
+
+    /**
+     * 节点(0:制版|1:唛架)
+     */
+    private String tsakNodeName;
+
+    /**
+     * 分配人(员工id,员工id)
+     */
+    private String assigneePeoples;
+
+    /**
+     * 分配人(员工名称,员工名称)
+     */
+    private String assigneePeoplesName;
+
+    /**
+     * 完成人
+     */
+    private String completePeople;
+
+    /**
+     * 完成人
+     */
+    private String completePeopleName;
+
+    /**
+     * 完成时间
+     */
+    private LocalDateTime completeTime;
+
+    /**
+     * 创建人
+     */
+    private String creator;
+
+    /**
+     * 创建人名称
+     */
+    private String createName;
+
+    /**
+     * 创建时间
+     */
+    private LocalDateTime createTime;
+
+    /**
+     * 修改人
+     */
+    private String updater;
+
+    /**
+     * 修改人名称
+     */
+    private String updateName;
+
+    /**
+     * 修改时间
+     */
+    private LocalDateTime updateTime;
+
+    /**
+     * 删除标识
+     */
+    private Boolean delFlag;
+
+    /**
+     * 任务单号
+     */
+    private String jobNo;
+
+    /**
+     * 任务类型(0:封样|1:产前样)
+     */
+    private String taskTypeName;
+
+    /**
+     * 急单状态(0:正常|1:急单)
+     */
+    private String urgentOrderStatusName;
+
+    /**
+     * 款号
+     */
+    private String modelCode;
+
+    /**
+     * 颜色
+     */
+    private String color;
+
+    /**
+     * 品类-name
+     */
+    private String styleClassifyName;
+
+    /**
+     * 品牌-name
+     */
+    private String brandName;
+
+    /**
+     * 季度-字典表详情-name
+     */
+    private String quarterDictionaryDetailName;
+
+    /**
+     * 阶段-字典表详情-name
+     */
+    private String stageDictionaryDetailName;
+
+    /**
+     * 需求日期
+     */
+    private LocalDate requiredDate;
+
+    /**
+     * 任务数量
+     */
+    private String taskSizeNumbers;
+
+    /**
+     * 按钮状态 (0:分配员工 1:编辑员工,完成任务 2:不显示)
+     */
+    private Integer btnsStatus;
+
+
+    /**
+     * 尺码列表
+     */
+    private List<Map<String, Object>> taskSizeNumberMapList;
+
+}

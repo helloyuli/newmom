@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.third.dao.zzmes.DevBomDao">
+
+
+    <select id="getBomInfoById" resultType="com.cnatii.mom.common.third.dto.zzmes.ThirdZZMesDevBomDto">
+        SELECT
+        t.*,
+        d2.name as stageNm
+        FROM
+        dev_bom t
+        left join dict d2 on d2.type_code = 'stage' and d2.code=t.stage_no and d2.disabled = 0
+        where t.id in
+        <foreach item="item" index="index" collection="bomIdList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="getBomSizeByOrderId" resultType="com.cnatii.mom.common.third.dto.zzmes.ThirdZZPlanColorSizeDto">
+        SELECT
+        a.series_no,
+        b.style_no,
+        b.article_no,
+        b.color_no,
+        b.color_nm,
+        c.size_id sizeId,
+        d.sort_no sizeSortNo,
+        e.size_type sizeType,
+        e.id sizeGroup,
+        d.special_size as sizeSpec,
+        d.standard_size as size,
+        d.sort_no as sizeSort
+        FROM
+        plan_order a
+        LEFT JOIN plan_order_detail b ON a.id = b.order_id
+        AND b.disabled = 0
+        LEFT JOIN plan_order_size_detail c ON c.detail_id = b.id
+        AND c.disabled = 0
+        LEFT JOIN basic_size d on c.size_id = d.id and d.disabled = 0
+        LEFT JOIN basic_size_group e on d.group_id = e.id and e.disabled = 0
+        WHERE
+        a.disabled = 0
+        and a.id in
+        <foreach item="item" index="index" collection="orderIdList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="getBomIdsByOrderId" resultType="java.lang.Long">
+        select DISTINCT d1.id
+        FROM plan_order t
+        left join dev_bom d1 on t.series_no = d1.series_no and stage_no='5' and d1.disabled = 0
+        where d1.id is not null and t.id in
+        <foreach item="item" index="index" collection="orderIdList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+    <select id="getBomInfoByUpdateTime" resultType="com.cnatii.mom.common.third.dto.zzmes.ThirdZZMesDevBomDto">
+        SELECT t.*,
+        d2.name as stageNm
+        FROM dev_bom t
+        left join dict d2 on d2.type_code = 'stage' and d2.code = t.stage_no and d2.disabled = 0
+        where t.disabled = 0
+        <if test="param.startDate != null">
+            and t.update_datetime &gt;
+            #{param.startDate}
+        </if>
+        <if test=" param.endDate != null">
+            and t.update_datetime
+            &lt;
+            #{param.endDate}
+        </if>
+        <if test=" param.modelCode != null and param.modelCode != '' ">
+            and t.style_No= #{param.modelCode}
+        </if>
+        <if test=" param.seriesName != null and param.seriesName != '' ">
+            and t.series_Nm= #{param.seriesName}
+        </if>
+        <if test=" param.stageName != null and param.stageName != '' ">
+            and d2.name= #{param.stageName}
+        </if>
+    </select>
+</mapper>

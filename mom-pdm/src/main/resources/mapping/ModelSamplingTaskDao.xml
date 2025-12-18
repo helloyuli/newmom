@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.pdm.dao.ModelSamplingTaskDao">
+    <select id="totoalCount" resultType="java.lang.Integer" parameterType="com.cnatii.mom.common.pdm.dto.query.ModelSamplingTaskQueryDto">
+        SELECT count(id)
+        FROM `pdm_model_sampling_task`
+        where
+            1= 1
+        <if test="modelCode != null and modelCode != ''">
+            and model_code = #{modelCode}
+        </if>
+        <if test="modelId != null and modelId != ''">
+            and model_id = #{modelId}
+        </if>
+        <if test="delFlag != null">
+            and del_flag = #{delFlag}
+        </if>
+    </select>
+    <select id="queryProcessCompleteTaskList" resultType="com.cnatii.mom.common.pdm.dto.view.ModelSamplingTaskViewDto" parameterType="com.cnatii.mom.common.pdm.dto.query.ModelSamplingTaskQueryDto">
+        SELECT
+             t.*,p.data_process_config_id as currentProcessNode,p.id as processId
+        FROM pdm_model_sampling_task_proocess p
+        LEFT JOIN pdm_model_sampling_task t ON  p.sampleing_task_id = t.id
+        <where>
+            t.del_flag = 0
+            and p.del_flag = 0
+            <if test="modelTaskFlagList != null and modelTaskFlagList.size() > 0">
+                AND p.model_task_flag in
+                <foreach collection="modelTaskFlagList"  item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+
+--         新功能，需要用到modelTaskFlag这个字段，completeStatus可能是废弃了的
+            <if test="modelTaskFlag != null and modelTaskFlag != ''">
+                AND p.model_task_flag = #{modelTaskFlag}
+            </if>
+            <if test="modelTaskFlag != null and modelTaskFlag != 2 ">
+                AND t.current_process_node like CONCAT('%', p.data_process_config_id, '%')
+            </if>
+            <if test="completeStatus != null and 'false'.toString() == completeStatus.toString()">
+                AND t.current_process_node like CONCAT('%', p.data_process_config_id, '%')
+            </if>
+            <if test="neSamplingStatus != null and neSamplingStatus != ''">
+                AND t.sampling_status != #{neSamplingStatus}
+            </if>
+            <if test="isNotBankCurrentProcessNode != null">
+                AND t.current_process_node != ''
+            </if>
+            <if test="modelIdList != null and modelIdList.size() > 0">
+                AND t.model_id IN
+                <foreach collection="modelIdList" item="item" open="(" separator="," close=")">
+                    #{item}
+                </foreach>
+            </if>
+<!--            <if test="likeDefaultResponsibilityPersonId != null and likeDefaultResponsibilityPersonId != ''">-->
+<!--                AND p.default_responsibility_person_id like CONCAT('%', #{likeDefaultResponsibilityPersonId}, '%')-->
+<!--            </if>-->
+            <if test="proocessLikeDefaultResponsibilityPersonId != null and proocessLikeDefaultResponsibilityPersonId != ''">
+                AND p.default_responsibility_person_id like CONCAT('%', #{proocessLikeDefaultResponsibilityPersonId}, '%')
+            </if>
+            <if test="modelTaskFlag != null">
+                AND p.model_task_flag = #{modelTaskFlag}
+            </if>
+            <if test="processCode != null">
+                AND p.process_code = #{processCode}
+            </if>
+        <if test="modelCode != null">
+            AND t.model_code like CONCAT('%', #{modelCode}, '%')
+        </if>
+        <if test="styleClassifyName != null">
+            AND t.style_classify_name = #{styleClassifyName}
+        </if>
+        </where>
+        ORDER BY t.create_time DESC
+    </select>
+
+    <select id="queryProgressTracking" resultType="com.cnatii.mom.common.pdm.dto.view.ModelSamplingTaskViewDto"
+            parameterType="com.cnatii.mom.common.pdm.dto.query.ModelSamplingTaskQueryDto">
+        SELECT
+        s1.id,
+        s1.tenant_id,
+        s1.model_id,
+        s1.model_code,
+        s1.sampling_task_no,
+        s1.sampling_status,
+        s1.kitting_status,
+        s1.kitting_time,
+        s1.current_process_node,
+        s1.default_responsibility_person_id,
+        s1.report_complete_status,
+        s1.creator,
+        s1.create_name,
+        s1.create_time,
+        s1.updater,
+        s1.update_name,
+        s1.update_time,
+        s1.chase_order,
+        s1.quarter_dictionary_detail_code,
+        s1.stage_dictionary_detail_code,
+        s2.color_name,
+        s2.color_group_id,
+        SUM( s2.quantity ) as color_name_quantity
+        FROM
+        pdm_model_sampling_task s1
+        LEFT JOIN pdm_model_detail_size s2 ON s1.id = s2.sampleing_task_id and s2.del_flag = 0
+        WHERE
+
+        s1.del_flag = 0
+        <if test="samplingStatus != null">
+            AND s1.sampling_status = #{samplingStatus}
+        </if>
+        <if test="modelIdList != null and modelIdList.size() > 0">
+            AND s1.model_id IN
+            <foreach collection="modelIdList" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="idList != null and idList.size() > 0">
+            AND s1.id IN
+            <foreach collection="idList" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+
+        GROUP BY
+        s1.id,
+        s1.tenant_id,
+        s1.model_id,
+        s1.model_code,
+        s1.sampling_task_no,
+        s1.sampling_status,
+        s1.kitting_status,
+        s1.kitting_time,
+        s1.current_process_node,
+        s1.default_responsibility_person_id,
+        s1.report_complete_status,
+        s1.creator,
+        s1.create_name,
+        s1.create_time,
+        s1.updater,
+        s1.update_name,
+        s1.update_time,
+        s1.chase_order,
+        s1.quarter_dictionary_detail_code,
+        s1.stage_dictionary_detail_code,
+        s2.color_name,
+        s2.color_group_id
+        ORDER BY
+        s1.create_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.third.dao.zzmes.PlanOrderDetailDao">
+
+
+    <select id="qryPlanOrderDetailList" resultType="com.cnatii.mom.common.third.dto.zzmes.ThirdZZMesPlanOrderDetailDto">
+        SELECT
+        t.id,
+        t.order_id,
+        t.style_no,
+        t.style_nm,
+        t.article_no,
+        t.color_no,
+        t.color_nm,
+        t.delivery_date,
+        t.unit_no,
+        t.unit_nm,
+        t.pur_order_no,
+        t.pur_order_line_no,
+        t.sap_no,
+        t.sap_item_no,
+        t.tax_price,
+        t.size_group,
+        t.remark,
+        t.factory_code,
+        t.disabled,
+        t.create_user_id,
+        t.create_user_name,
+        t.create_datetime,
+        t.create_ip,
+        t.update_user_id,
+        t.update_user_name,
+        t.update_datetime,
+        t.update_ip ,
+        t.uuid,
+        t.sap_sync_time,
+        t.sort,
+        t2.size_group as sizeGroupNm,
+        '大货' as stageNm
+        FROM
+        plan_order_detail t
+        left join plan_order t1 on t.order_id=t1.id and t1.disabled = 0
+        left join basic_size_group t2 on t.size_group = t2.id and t2.disabled = 0
+        where t.disabled = 0
+        and t.order_id in
+        <foreach item="item" index="index" collection="orderIdList" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </select>
+</mapper>

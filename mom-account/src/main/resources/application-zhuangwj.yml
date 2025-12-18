@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      username: gmom
+      password: gmom
+      server-addr: http://${NACOS_HOST:10.131.128.197}:${NACOS_PORT:8848}
+      discovery:
+        namespace: ${NACOS_NAMESPACE:gmom}
+        group: zhuangwj
+      config:
+        namespace: ${NACOS_NAMESPACE:gmom}
+  config:
+    import:
+      - optional:nacos:application-common-dev.yaml
+      - optional:nacos:datasource.yaml
+      - optional:nacos:mes-es.yaml
+      - optional:nacos:${spring.application.name}.yaml

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.MarkerPropBedDao">
+
+
+    <select id="selectBed" resultType="com.cnatii.mom.common.product.dto.view.MarkerPropBedViewDto">
+        select a.id,
+               a.style_id,
+               a.article_no,
+               a.prop_id,
+               a.bed_code,
+               a.storey,
+               a.marker,
+               a.marker_length,
+               a.marker_prop_length,
+               a.actual_width,
+               a.cloth_usage,
+               a.crop_push_status,
+               b.part_code,
+               b.batch_id,
+               b.product_instruct_crop_id
+        from product_marker_prop_bed a
+                 inner join product_marker_prop b on b.id = a.prop_id and a.del_flag = 0 and b.del_flag = 0
+        where
+            1 =1
+        <if test="productInstructCropId != null and productInstructCropId != ''">
+            and b.product_instruct_crop_id = #{productInstructCropId}
+        </if>
+        <if test="batchId != null and batchId != ''">
+            and b.batch_id = #{batchId}
+        </if>
+        <if test="oldArticleNo != null and oldArticleNo != ''">
+            and b.old_article_no = #{oldArticleNo}
+        </if>
+        <if test="partCode != null and partCode != ''">
+            and b.part_code = #{partCode}
+        </if>
+        <if test="selectPartCode != null and selectPartCode != ''">
+            and b.select_part_code like CONCAT('%', #{selectPartCode}, '%')
+        </if>
+
+        order by a.prop_id, a.bed_code;
+    </select>
+
+
+    <select id="totalCount" resultType="java.lang.Long">
+        SELECT
+            count(1)
+        FROM
+            product_marker_prop_bed
+                ${ew.getCustomSqlSegment}
+    </select>
+<!--    <select id="allBedCode" resultType="java.lang.Integer">-->
+<!--        SELECT bed_code-->
+<!--        FROM product_marker_prop_bed-->
+<!--            ${ew.getCustomSqlSegment}-->
+<!--    </select>-->
+    <select id="allBedCode" resultType="java.lang.Integer">
+        SELECT
+            b.bed_code
+        FROM
+            product_marker_prop_bed b
+                INNER JOIN product_marker_prop a ON b.prop_id = a.id AND a.del_flag = 0
+            ${ew.getCustomSqlSegment}
+    </select>
+    <select id="getAllMarkerPropBed" resultType="com.cnatii.mom.product.entity.MarkerPropBed">
+        SELECT
+            b.*
+        FROM
+            product_marker_prop_bed b
+                INNER JOIN product_marker_prop a ON b.prop_id = a.id AND a.del_flag = 0
+            ${ew.getCustomSqlSegment}
+    </select>
+
+</mapper>

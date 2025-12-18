@@ -1,0 +1,27 @@
+server:
+  port: 9210
+spring:
+  application:
+    # 应用名称
+    name: mom-auth
+  profiles:
+    # 环境配置
+    active: test
+
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+    - group: 'default'
+      paths-to-match: '/**'
+      packages-to-scan: com.cnatii.mom.auth
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn

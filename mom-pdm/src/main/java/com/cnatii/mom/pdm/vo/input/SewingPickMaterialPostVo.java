@@ -1,0 +1,66 @@
+package com.cnatii.mom.pdm.vo.input;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
+import java.time.LocalDateTime;
+
+import lombok.Data;
+import lombok.Builder;
+import lombok.experimental.Accessors;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+import java.math.BigDecimal;
+
+/**
+ * <p>
+ * 领料缝制表VO
+ * </p>
+ *
+ * @author hcy
+ * @since 2024-06-25
+ */
+@Data
+@Accessors(chain = true)
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+@Schema(description = "新增领料缝制表VO")
+public class SewingPickMaterialPostVo implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+
+//    @Schema(description = "款式id")
+//    @NotBlank(message = "款式id不能为空")
+//    private String modelId;
+
+//    @Schema(description = "款式编码")
+//    @NotBlank(message = "款式编码不能为空")
+//    private String modelCode;
+
+    @Schema(description = "款条码主键")
+    @NotBlank(message = "款条码主键不能为空")
+    private String modelBarcodeId;
+
+    @Schema(description = "打样任务id")
+    @NotBlank(message = "打样任务id不能为空")
+    private String sampleingTaskId;
+
+//    @Schema(description = "物料人id")
+//    @NotBlank(message = "物料人id不能为空")
+//    private String materialIssurerId;
+//
+//    @Schema(description = "物料人姓名")
+//    @NotBlank(message = "物料人姓名不能为空")
+//    private String materialIssurerName;
+
+    @Schema(description = "领取数量")
+    @NotNull(message = "领取数量不能为空")
+    private Integer pickNum;
+
+
+}

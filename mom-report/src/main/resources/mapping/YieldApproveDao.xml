@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.report.dao.YieldApproveDao">
+
+    <select id="getUndoneList" resultType="com.cnatii.mom.report.vo.output.YieldApproveGetUndoneVo">
+        select t.present_date, t.line_name, t.line_code, t.line_id, t.approve_status, t.report_type
+        from report_yield_approve t
+        WHERE t.approve_status <![CDATA[ < ]]> 2
+          and t.tenant_id = #{tenantId}
+        <if test=" lineId != null and lineId != '' ">
+            and t.line_id = #{lineId}
+        </if>
+          and t.del_flag = 0
+          and t.report_type = '1'
+        GROUP BY t.present_date, t.line_name, t.line_code, t.line_id, t.approve_status, t.report_type
+        ORDER BY t.present_date, t.line_name
+    </select>
+    <select id="getOffLineSubmitPrintNextId"
+            resultType="com.cnatii.mom.common.report.dto.view.YieldApproveOutLineUndoneDto">
+        select article_no, print_next_id
+        from (select article_no, print_next_id, approve_status
+        from report_yield_approve
+        where del_flag = 0
+        and print_next_id is not null  and report_type = '2'
+        <if test=" tenantId != null and tenantId != '' ">
+            and tenant_id = #{tenantId}
+        </if>
+        GROUP BY article_no, print_next_id, approve_status) t
+        GROUP BY article_no, print_next_id
+        HAVING count(1) > 1
+    </select>
+
+    <select id="getOutLineUndoneList"
+            resultType="com.cnatii.mom.common.report.dto.view.YieldApproveOutLineUndoneDto">
+        select a.tenant_id,
+        a.article_no,
+        a.line_name,
+        a.line_code,
+        a.line_id,
+        a.print_next_id,
+        a.report_type,
+        a.approve_status,
+        b.production_date
+        from (select t.article_no, t.line_name, t.line_code, t.line_id, t.print_next_id, t.report_type,
+        t.approve_status,t.tenant_id
+        from report_yield_approve t
+        WHERE t.approve_status = 0
+        <if test=" tenantId != null and tenantId != '' ">
+            and t.tenant_id = #{tenantId}
+        </if>
+        <if test=" lineId != null and lineId != '' ">
+            and t.line_id = #{lineId}
+        </if>
+        and t.del_flag = 0
+        and t.report_type = '2'
+        and t.print_next_id is not null
+        GROUP BY t.article_no, t.line_name, t.line_code, t.line_id, t.print_next_id, t.report_type,t.tenant_id,
+        t.approve_status) a
+        LEFT JOIN report_receive_log b on a.article_no = b.article_no and a.print_next_id = b.serial_number
+        where b.is_production = true
+        ORDER BY a.article_no, a.line_name, a.print_next_id
+    </select>
+    <select id="getAuditList" resultType="com.cnatii.mom.report.vo.output.YieldApproveGetUndoneVo">
+        select DISTINCT t.present_date, t.line_name, t.line_code, t.line_id, t.approve_status
+        from report_yield_approve t
+        WHERE t.approve_status = 1  and t.tenant_id = #{tenantId} and t.del_flag = 0
+        GROUP BY t.present_date, t.line_name, t.line_code, t.line_id, t.approve_status
+        ORDER BY t.present_date, t.line_name
+
+    </select>
+    <select id="getUndoneListGroupByProcessCode"
+            resultType="com.cnatii.mom.report.vo.output.YieldApproveUndoneVo">
+        select t.process_lib_code as processLibCode, sum(present_num) as num
+        from report_yield_approve t
+        WHERE t.del_flag = 0
+          and t.article_no = #{articleNo}
+          and t.line_id = #{lineId}
+          and t.tenant_id = #{tenantId}
+          and t.approve_status <![CDATA[ < ]]> 2
+        GROUP BY t.process_lib_code
+    </select>
+    <select id="querySummaryReport" resultType="com.cnatii.mom.report.vo.output.YieldApproveSummaryReportVo">
+        SELECT
+        t.model_id,
+        t.model_code,
+        t.article_no,
+        t.color,
+        t.process_lib_code,
+        t.process_lib_name,
+        t.line_id,
+        t.line_name,
+        t.user_work_code,
+        t.user_name,
+        sum( day_num ) AS dayNum,
+        sum( present_num ) AS presentNum
+        FROM
+        report_yield_approve t
+        WHERE
+        t.approve_status = 99
+        and t.del_flag = 0
+        <if test=" queryParam.lineId != null and queryParam.lineId != '' ">
+            and t.line_id = #{queryParam.lineId}
+        </if>
+        and t.present_date <![CDATA[ >= ]]> #{queryParam.startPresentDate}
+        and t.present_date <![CDATA[ <= ]]> #{queryParam.endPresentDate}
+        <if test=" queryParam.modelCode != null and queryParam.modelCode != '' ">
+            and t.model_code = #{queryParam.modelCode}
+        </if>
+        <if test=" queryParam.articleNo != null and queryParam.articleNo != '' ">
+            and t.article_no = #{queryParam.articleNo}
+        </if>
+        <if test=" queryParam.userWorkCode != null and queryParam.userWorkCode != '' ">
+            and t.user_work_code = #{queryParam.userWorkCode}
+        </if>
+        <if test=" queryParam.userId != null and queryParam.userId != '' ">
+            and t.user_id = #{queryParam.userId}
+        </if>
+
+        GROUP BY
+        t.model_id,
+        t.model_code,
+        t.article_no,
+        t.color,
+        t.process_lib_code,
+        t.process_lib_name,
+        t.line_id,
+        t.line_name,
+        t.user_work_code,
+        t.user_name
+        ORDER BY
+        t.process_lib_code
+    </select>
+    <select id="getProcessCodeGroup" resultType="com.cnatii.mom.report.vo.output.YieldApproveUndoneVo">
+        select t.article_no as articleNo,
+        t.process_lib_code as processLibCode,
+        t.process_lib_name as processLibName,
+        sum(present_num) as num
+        from report_yield_approve t
+        WHERE t.del_flag = 0
+        <if test=" queryParam.articleNo != null and queryParam.articleNo != '' ">
+            and t.article_no = #{queryParam.articleNo}
+        </if>
+        <if test=" queryParam.lineId != null and queryParam.lineId != '' ">
+            and t.line_id = #{queryParam.lineId}
+        </if>
+        <if test=" queryParam.tenantId != null and queryParam.tenantId != '' ">
+            and t.tenant_id = #{queryParam.tenantId}
+        </if>
+        <if test=" queryParam.approveStatus != null and queryParam.approveStatus != '' ">
+            and t.approve_status =#{queryParam.approveStatus}
+        </if>
+        <if test=" queryParam.nePresentDate != null  ">
+            and t.present_date != #{queryParam.nePresentDate}
+        </if>
+        <if test=" queryParam.startPresentDate != null  ">
+            and t.present_date >= #{queryParam.startPresentDate}
+        </if>
+        <if test=" queryParam.endPresentDate != null ">
+            and t.present_date <![CDATA[ <= ]]> #{queryParam.endPresentDate}
+        </if>
+        <if test=" queryParam.billDate != null  ">
+            and t.bill_date = #{queryParam.billDate}
+        </if>
+        <if test=" queryParam.startBillDate != null  ">
+            and t.bill_date >= #{queryParam.startBillDate}
+        </if>
+        <if test=" queryParam.endBillDate != null ">
+            and t.bill_date <![CDATA[ <= ]]> #{queryParam.endBillDate}
+        </if>
+        <if test=" queryParam.reportType != null and queryParam.reportType != '' ">
+            and t.report_type = #{queryParam.reportType}
+        </if>
+        <if test="queryParam.processLibCodeList != null and queryParam.processLibCodeList.size() > 0">
+            and t.process_lib_code in
+            <foreach item="processLibCode" collection="queryParam.processLibCodeList" open="(" separator="," close=")">
+                #{processLibCode}
+            </foreach>
+        </if>
+        GROUP BY t.process_lib_code,t.article_no,t.process_lib_name
+    </select>
+
+</mapper>

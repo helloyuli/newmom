@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.OrderDetailsDao">
+
+    <select id="selectOrderDetailNum" resultType="com.cnatii.mom.common.product.dto.view.OrderDetailsViewDto">
+        select a.id, a.article_no, a.colour, b.delivery_time, a.measures, a.number
+        from product_order_details a
+                 inner join product_order b on a.order_id = b.id
+        where a.style_id = #{styleId}
+          and a.del_flag = 0
+          and b.del_flag = 0
+          --  不知道为什么要加这个限制 和业务确认暂时先去掉
+--           and b.order_batch_name not in ('初始订单', '最终订单')
+        order by a.article_no, b.delivery_time
+    </select>
+
+    <select id="selectMeasureNum" resultType="com.cnatii.mom.common.product.dto.view.OrderDetailsViewDto">
+        select  a.article_no, a.colour, a.measures, sum(a.number) as number
+        from product_order_details a
+                 inner join product_order b on a.order_id = b.id
+        where a.style_id = #{styleId}
+          and a.del_flag = 0
+          and b.del_flag = 0
+--           and b.order_batch_name not in ('初始订单', '最终订单')
+        group by a.article_no, a.colour, a.measures
+        order by a.article_no
+    </select>
+
+    <select id="selectOrderIdMeasureNum" resultType="com.cnatii.mom.common.product.dto.view.OrderDetailsViewDto">
+        select  a.order_id,a.article_no, a.colour, a.measures, sum(a.number) as number
+        from product_order_details a
+                 inner join product_order b on a.order_id = b.id
+        where a.style_id = #{styleId}
+          and a.del_flag = 0
+          and b.del_flag = 0
+--           and b.order_batch_name not in ('初始订单', '最终订单')
+        group by a.order_id,a.article_no, a.colour, a.measures
+        order by a.article_no
+    </select>
+    <select id="querySumCountByModelCode"
+            resultType="com.cnatii.mom.common.product.dto.view.OrderDetailsViewDto">
+        select a.model_code, sum(b.number) as number
+        from product_model a
+                 left join product_order_details b on a.id = b.style_id and b.del_flag = 0
+            ${ew.getCustomSqlSegment}
+        group by a.model_code
+    </select>
+    <select id="querySumCountByModelIdAndArticleNo"
+            resultType="com.cnatii.mom.common.product.dto.view.OrderDetailsViewDto">
+        select  b.id, c.model_code,a.article_no, sum(a.number) as number
+        from product_order_details a
+                 left join product_order b on a.order_id = b.id and b.del_flag = 0
+                 left join mom_product.product_model c on a.style_id = c.id
+            ${ew.getCustomSqlSegment}
+        group by b.id, c.model_code,a.article_no
+    </select>
+</mapper>

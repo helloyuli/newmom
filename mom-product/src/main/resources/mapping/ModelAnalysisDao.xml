@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.product.dao.ModelAnalysisDao">
+
+
+    <select id="queryArticleList" resultType="com.cnatii.mom.common.product.dto.view.ModelAnalysisViewDto">
+        SELECT
+            b.colour_article_no AS article_no,
+            b.colour_details,
+            c.style_classify_name,
+            c.knit_woven_dictionary_detail_name,
+            c.brand_name,
+            c.quarter_dictionary_detail_name,
+            c.fabric_type_dictionary_detail_name,
+            CONCAT( a.id, '+', b.colour_article_no ) AS param,
+            a.*
+        FROM
+            product_model_analysis a
+                LEFT JOIN product_model_colour_group b ON a.model_id = b.model_id and b.del_flag = 0
+                JOIN product_model c ON a.model_id = c.id and c.del_flag = 0
+        ${ew.getCustomSqlSegment}
+    </select>
+    <select id="queryPriceCreatePage" resultType="com.cnatii.mom.common.product.dto.view.ModelAnalysisViewDto">
+        SELECT
+            b.article_no,
+            d.colour_details,
+            b.id as article_status_id,
+            c.model_code,
+            c.style_classify_name,
+            c.ud_clothing_dictionary_detail_name,
+            c.brand_name,
+            c.quarter_dictionary_detail_name,
+            c.stage_dictionary_detail_name,
+            b.status as article_status,
+            b.audit_status as article_audit_status,
+            b.audit_submit_flag as audit_submit_flag,
+            b.confirm_person,
+            b.confirm_person_name,
+            b.confirm_time,
+            b.update_name as article_update_name,
+            b.update_time as article_update_time,
+            b.sync_flag as syncFlag,
+            b.version_number,
+            b.produce_article_no,
+            a.*
+        FROM
+            product_model_analysis a
+                LEFT JOIN product_model c ON a.model_id = c.id AND c.del_flag = 0
+                RIGHT JOIN product_model_analysis_article_status b ON a.id = b.analysis_id AND b.del_flag = 0
+                LEFT JOIN product_model_colour_group d on d.del_flag = 0 and d.model_id = a.model_id and d.colour_article_no = b.article_no
+        ${ew.getCustomSqlSegment}
+    </select>
+    <select id="queryCropPriceCreatePage"
+            resultType="com.cnatii.mom.common.product.dto.view.ModelAnalysisViewDto">
+        SELECT
+
+            b.suit,
+            b.id as article_status_id,
+            b.model_code,
+            c.style_classify_name,
+            c.ud_clothing_dictionary_detail_name,
+            c.brand_name,
+            c.quarter_dictionary_detail_name,
+            c.stage_dictionary_detail_name,
+            b.status as article_status,
+            b.audit_status as article_audit_status,
+            b.audit_submit_flag as audit_submit_flag,
+            b.sync_flag,
+            b.confirm_person,
+            b.confirm_person_name,
+            b.confirm_time,
+            b.update_name as article_update_name,
+            b.update_time as article_update_time,
+            b.sync_flag as syncFlag,
+            b.workshop_name as workshopName,
+            b.split_article_no_status,
+            b.workshop,
+            a.*
+        FROM
+            product_model_analysis a
+                LEFT JOIN product_model c ON a.model_id = c.id AND c.del_flag = 0
+                RIGHT JOIN product_model_analysis_article_workshop_status b ON a.id = b.analysis_id AND b.del_flag = 0
+            ${ew.getCustomSqlSegment}
+    </select>
+
+
+    <select id="queryVersionArticleList" resultType="com.cnatii.mom.common.product.dto.view.ModelAnalysisViewDto">
+        SELECT
+            b.article_no,
+            b.colour_details,
+            b.version_number,
+            b.produce_article_no,
+            c.style_classify_name,
+            c.knit_woven_dictionary_detail_name,
+            c.brand_name,
+            c.quarter_dictionary_detail_name,
+            c.fabric_type_dictionary_detail_name,
+            CONCAT( a.id, '+', b.version_number , '+' , b.article_no ) AS param,
+            a.*
+        FROM
+            product_model_analysis a
+                LEFT JOIN product_model_analysis_version b ON a.id = b.analysis_id and b.del_flag = 0
+                JOIN product_model c ON a.model_id = c.id and c.del_flag = 0
+            ${ew.getCustomSqlSegment}
+    </select>
+</mapper>

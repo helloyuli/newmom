@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.third.dao.zzmes.PlanOrderDao">
+
+
+    <select id="getOrderInfo" resultType="com.cnatii.mom.common.third.dto.zzmes.ThirdZZMesPlanOrderDto">
+        select t.id,
+        t.series_no,
+        t.series_nm,
+        t.sale_org,
+        t.customer_id,
+        t.country_code,
+        t.currency_code,
+        t.lister_id,
+        t.order_date,
+        t.is_flag,
+        t.order_property,
+        t.order_stage,
+        t.contract_no,
+        t.case_status,
+        t.case_id,
+        t.case_date,
+        t.aduit_status,
+        t.aduit_id,
+        t.aduit_date,
+        t.remark,
+        t.factory_code,
+        t.year_quarter,
+        t.customer_refer,
+        t.disabled,
+        t.create_user_id,
+        t.create_user_name,
+        t.create_datetime,
+        t.create_ip,
+        t.update_user_id,
+        t.update_user_name,
+        t.update_datetime,
+        t.update_ip,
+        d1.name as orderPropertyName,
+        t1.consumer_no customerNo,
+        t1.consumer_nm customerNm
+        FROM plan_order t
+        LEFT JOIN basic_consumer t1 ON t.customer_id = t1.id
+        left join dict d1 on t.order_Property = d1.code and d1.disabled = 0 and d1.type_code='orderPropertyZZ'
+        AND t1.disabled = 0
+        where t1.disabled = 0
+        and aduit_status = 1
+        <if test="param.startDate != null">
+            and aduit_date &gt;
+            #{param.startDate}
+        </if>
+        <if test="param.endDate != null">
+            and aduit_date
+            &lt;
+            #{param.endDate}
+        </if>
+        <if test="param.seriesName != null and param.seriesName != '' ">
+            and series_nm= #{param.seriesName}
+        </if>
+
+
+    </select>
+</mapper>

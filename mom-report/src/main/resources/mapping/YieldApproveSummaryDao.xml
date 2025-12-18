@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cnatii.mom.report.dao.YieldApproveSummaryDao">
+
+    <select id="getInitYieldApproveSummary" resultType="com.cnatii.mom.report.entity.YieldApproveSummary">
+        select tenant_id,
+               article_no,
+               line_id,
+               line_code,
+               line_name,
+               process_lib_id,
+               process_lib_code,
+               process_lib_name,
+               sum(present_num) as summary_num,
+               report_type
+        from report_yield_approve
+        where approve_status >= 2
+          and article_no = #{articleNo}
+          and del_flag = 0
+        GROUP BY article_no, line_id, line_code, process_lib_code,
+                 tenant_id
+    </select>
+</mapper>
